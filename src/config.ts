@@ -5,7 +5,7 @@ export const site = {
   // Número de WhatsApp comercial, solo dígitos con código de país (ej: 5491112345678).
   whatsapp: 'PENDIENTE',
   // Email que recibe las consultas.
-  email: 'PENDIENTE@necapp.com.ar',
+  email: 'comercial@necapp.com.ar',
   // Clave de acceso de Web3Forms (https://web3forms.com), gratis, se asocia al email de arriba.
   web3formsKey: 'PENDIENTE',
   // ID de medición de Google Analytics 4 (G-XXXXXXX). Vacío = no se carga GA.
@@ -24,12 +24,18 @@ export const company = {
 
 export type ProductSlug = 'anna' | 'thera' | 'nexus' | 'polygon';
 
-// Números de registro ANMAT por producto. null = se muestra "Registrado en ANMAT" sin número.
-export const anmat: Record<ProductSlug, string | null> = {
-  anna: null,
-  thera: null,
-  nexus: null,
-  polygon: null,
+// Registro regulatorio por producto. Solo Anna lo declara: ningún otro producto ni texto general lo menciona.
+export interface Regulatory {
+  fda510k?: string;
+  anmat?: boolean;
+}
+
+export const regulatory: Partial<Record<ProductSlug, Regulatory>> = {
+  anna: { fda510k: 'K243709', anmat: true },
 };
+
+// Líneas del catálogo de Vicon que se consultan desde la home.
+export const catalogIds = ['markerless', 'shogun', 'tracker', 'cameras', 'sync', 'sdk'] as const;
+export type CatalogId = (typeof catalogIds)[number];
 
 export const isPending = (v: string) => !v || v.includes('PENDIENTE');

@@ -53,7 +53,7 @@ const en: Dict = {
     groups: [
       { kind: 'Vicon', items: ['Nexus', 'Polygon'] },
       { kind: 'NeuroEars', items: ['Anna', 'Thera'] },
-      { kind: 'Compliance', items: ['ANMAT registered', 'Local support in your language'] },
+      { kind: 'Compliance', items: ['Local support in your language'] },
     ],
     inUse: 'Already in use at leading hospitals in Buenos Aires.',
   },
@@ -158,7 +158,7 @@ const en: Dict = {
     title: 'About us',
     paragraphs: [
       'NecApp was founded to bring Latin America the medical software used by the world’s reference centres.',
-      'We are the official distributor of Vicon and NeuroEars. Every licence we sell is genuine and every product is registered with ANMAT, Argentina’s medical device regulator.',
+      'We are the official distributor of Vicon and NeuroEars. Every licence we sell is genuine.',
       'But software only helps when it is used well. So the sale is where we start: we install, train your team and stay available in your language.',
     ],
     company: (legal, year, city) =>
@@ -208,11 +208,22 @@ const en: Dict = {
     quoteTitle: 'Request a quote',
     pending: 'This form is being set up: in the meantime, message us on WhatsApp or by email.',
   },
+  catalog: {
+    markerless: { name: 'Nexus Markerless', text: 'Markerless motion capture with Vanguard cameras, with the option to capture with and without markers in the same trial. Keypoints can be exported.' },
+    shogun: { name: 'Shōgun', text: 'Character capture and animation for film, series, games, virtual production and VTubers, integrated with Unreal Engine, Maya and MotionBuilder.' },
+    tracker: { name: 'Tracker', text: 'Real-time object tracking for engineering, robotics, drones and virtual reality, integrated with ROS, Python, MATLAB, Unity and Unreal.' },
+    cameras: { name: 'Cameras', text: 'Valkyrie, Vero, Vanguard and Viper families for every kind of space and use, from gait labs to virtual reality and markerless capture.' },
+    sync: { name: 'Synchronisation and accessories', text: 'Lock Lab, Beacon and markers to bring force plates, EMG and inertial sensors into the camera system.' },
+    sdk: { name: 'DataStream SDK and plugins', text: 'Live data streaming into your own software, plus plugins for Unreal, Unity, MotionBuilder, ROS 2 and LabVIEW.' },
+  },
   product: {
     gallery: 'What it looks like',
     back: 'All solutions',
     by: 'Made by',
     anmat: 'ANMAT registered',
+    type: 'Type',
+    regulatory: 'Registration',
+    fda: (n: string) => `FDA 510(k) clearance ${n}`,
     features: 'What it does',
     audience: 'Who it is for',
     needs: 'What you need',
@@ -239,7 +250,6 @@ const en: Dict = {
           'ENT',
           'Neurology',
           'Audiology',
-          'Patients aged 5 and over, as long as the headset fits',
         ],
         needs: [
           'VR headset with eye-tracking cameras',
@@ -274,7 +284,6 @@ const en: Dict = {
           'Vestibular physiotherapy',
           'Rehabilitation centres',
           'ENT and neurology',
-          'Patients aged 5 and over, as long as the headset fits',
         ],
         needs: [
           'VR headset with eye-tracking cameras',
@@ -356,7 +365,7 @@ const en: Dict = {
     },
   },
   footer: {
-    legal: 'NecApp is a company of Necod Argentina SRL. All products are ANMAT registered.',
+    legal: 'NecApp is a company of Necod Argentina SRL.',
     marks: 'Vicon, Nexus, Polygon, NeuroEars, Anna and Thera are trademarks of their respective owners.',
     rights: 'All rights reserved.',
   },

@@ -6,7 +6,7 @@ import AnimatedContent from '../components/react/AnimatedContent.jsx';
 import { t, langs, homePath, productPath, type Lang } from '../i18n';
 import { stageText } from '../i18n/stage';
 import { productPhoto, gallery } from '../data/media';
-import { anmat, type ProductSlug } from '../config';
+import { regulatory, type ProductSlug } from '../config';
 import type { SignalId } from '../scripts/signals';
 
 interface Props {
@@ -20,7 +20,7 @@ const p = d.product.pages[slug];
 const related = d.product.pages[p.related as ProductSlug];
 const alternates = Object.fromEntries(langs.map((l) => [l, productPath(l, slug)])) as Record<Lang, string>;
 const signal = p.signal as SignalId;
-const reg = anmat[slug];
+const reg = regulatory[slug];
 const photo = productPhoto[slug];
 const shots = gallery[slug];
 const photoAlt = d.solutions.photos[slug];
@@ -41,6 +41,7 @@ const jsonLd = [
     applicationCategory: 'HealthApplication',
     description: p.lead,
     brand: { '@type': 'Brand', name: p.maker },
+    ...(reg?.fda510k ? { additionalProperty: [{ '@type': 'PropertyValue', name: 'FDA 510(k)', value: reg.fda510k }] } : {}),
     offers: { '@type': 'Offer', seller: { '@type': 'Organization', name: 'NecApp' }, availability: 'https://schema.org/InStock' },
   },
   {
@@ -67,9 +68,20 @@ const jsonLd = [
             <dd>{p.maker}</dd>
           </div>
           <div>
-            <dt>{p.class}</dt>
-            <dd>{d.product.anmat}{reg ? ` · ${reg}` : ''}</dd>
+            <dt>{d.product.type}</dt>
+            <dd>{p.class}</dd>
           </div>
+          {
+            reg && (
+              <div>
+                <dt>{d.product.regulatory}</dt>
+                <dd>
+                  {reg.fda510k && <span class="reg-line">{d.product.fda(reg.fda510k)}</span>}
+                  {reg.anmat && <span class="reg-line">{d.product.anmat}</span>}
+                </dd>
+              </div>
+            )
+          }
         </dl>
         <div class="actions">
           <a class="btn btn-primary" href="#cotizar">{d.form.quoteTitle}</a>
@@ -230,6 +242,10 @@ const jsonLd = [
     margin: 2px 0 0;
     font-family: var(--font-display);
     font-weight: 500;
+  }
+
+  .facts .reg-line {
+    display: block;
   }
 
   .actions {

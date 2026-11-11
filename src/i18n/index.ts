@@ -21,4 +21,21 @@ const productBase: Record<Lang, string> = {
 export const homePath = (lang: Lang) => (lang === 'es' ? '/' : `/${lang}/`);
 export const productPath = (lang: Lang, slug: ProductSlug) => `${productBase[lang]}${slug}/`;
 
+export type SolutionId = 'vestibular' | 'motion';
+export const solutionIds: SolutionId[] = ['vestibular', 'motion'];
+
+export const solutionSlug: Record<Lang, Record<SolutionId, string>> = {
+  es: { vestibular: 'vestibular', motion: 'movimiento' },
+  en: { vestibular: 'vestibular', motion: 'motion' },
+  pt: { vestibular: 'vestibular', motion: 'movimento' },
+};
+
+const solutionBase: Record<Lang, string> = {
+  es: '/soluciones/',
+  en: '/en/solutions/',
+  pt: '/pt/solucoes/',
+};
+
+export const solutionPath = (lang: Lang, id: SolutionId) => `${solutionBase[lang]}${solutionSlug[lang][id]}/`;
+
 export const productSlugs: ProductSlug[] = ['anna', 'thera', 'nexus', 'polygon'];

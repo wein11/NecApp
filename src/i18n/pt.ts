@@ -53,7 +53,7 @@ const pt: Dict = {
     groups: [
       { kind: 'Vicon', items: ['Nexus', 'Polygon'] },
       { kind: 'NeuroEars', items: ['Anna', 'Thera'] },
-      { kind: 'Regularidade', items: ['Registro ANMAT', 'Suporte local no seu idioma'] },
+      { kind: 'Regularidade', items: ['Suporte local no seu idioma'] },
     ],
     inUse: 'Já em uso em hospitais de referência de Buenos Aires.',
   },
@@ -158,7 +158,7 @@ const pt: Dict = {
     title: 'Quem somos',
     paragraphs: [
       'A NecApp nasceu para aproximar da América Latina o software médico usado pelos centros de referência do mundo.',
-      'Somos distribuidores oficiais da Vicon e da NeuroEars. Cada licença que vendemos é legítima e cada produto tem registro na ANMAT, a agência reguladora argentina.',
+      'Somos distribuidores oficiais da Vicon e da NeuroEars. Cada licença que vendemos é legítima.',
       'Mas software só ajuda quando é bem usado. Por isso a venda é só o começo: instalamos, treinamos a sua equipe e seguimos disponíveis no seu idioma.',
     ],
     company: (legal, year, city) =>
@@ -208,11 +208,22 @@ const pt: Dict = {
     quoteTitle: 'Pedir orçamento',
     pending: 'Formulário em configuração: enquanto isso, fale conosco pelo WhatsApp ou e-mail.',
   },
+  catalog: {
+    markerless: { name: 'Nexus Markerless', text: 'Captura de movimento sem marcadores com câmeras Vanguard, que também permite capturar com e sem marcadores no mesmo ensaio. Os keypoints podem ser exportados.' },
+    shogun: { name: 'Shōgun', text: 'Captura e animação de personagens para cinema, séries, videogames, produção virtual e VTubers, com integração ao Unreal Engine, Maya e MotionBuilder.' },
+    tracker: { name: 'Tracker', text: 'Rastreamento de objetos em tempo real para engenharia, robótica, drones e realidade virtual, com integração a ROS, Python, MATLAB, Unity e Unreal.' },
+    cameras: { name: 'Câmeras', text: 'Famílias Valkyrie, Vero, Vanguard e Viper para cada tipo de espaço e de uso, de laboratórios de marcha a realidade virtual e captura sem marcadores.' },
+    sync: { name: 'Sincronização e acessórios', text: 'Lock Lab, Beacon e marcadores para integrar plataformas de força, EMG e sensores inerciais ao sistema de câmeras.' },
+    sdk: { name: 'DataStream SDK e plugins', text: 'Transmissão de dados ao vivo para programas próprios e plugins para Unreal, Unity, MotionBuilder, ROS 2 e LabVIEW.' },
+  },
   product: {
     gallery: 'Como é',
     back: 'Todas as soluções',
     by: 'Desenvolvido por',
     anmat: 'Registrado na ANMAT',
+    type: 'Tipo',
+    regulatory: 'Registro',
+    fda: (n: string) => `Autorização FDA 510(k) ${n}`,
     features: 'O que faz',
     audience: 'Para quem é',
     needs: 'Do que você precisa',
@@ -239,7 +250,6 @@ const pt: Dict = {
           'Otorrinolaringologia',
           'Neurologia',
           'Audiologia e fonoaudiologia',
-          'Pacientes a partir dos 5 anos, desde que os óculos se ajustem ao rosto',
         ],
         needs: [
           'Óculos de realidade virtual com câmeras de rastreamento ocular',
@@ -274,7 +284,6 @@ const pt: Dict = {
           'Fisioterapia vestibular',
           'Centros de reabilitação',
           'Otorrinolaringologia e neurologia',
-          'Pacientes a partir dos 5 anos, desde que os óculos se ajustem ao rosto',
         ],
         needs: [
           'Óculos de realidade virtual com câmeras de rastreamento ocular',
@@ -356,7 +365,7 @@ const pt: Dict = {
     },
   },
   footer: {
-    legal: 'A NecApp é uma empresa da Necod Argentina SRL. Todos os produtos têm registro na ANMAT.',
+    legal: 'A NecApp é uma empresa da Necod Argentina SRL.',
     marks: 'Vicon, Nexus, Polygon, NeuroEars, Anna e Thera são marcas de seus respectivos titulares.',
     rights: 'Todos os direitos reservados.',
   },
