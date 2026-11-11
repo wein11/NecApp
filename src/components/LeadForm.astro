@@ -1,6 +1,6 @@
 ---
 import { t, type Lang } from '../i18n';
-import { site, isPending, type ProductSlug } from '../config';
+import { site, isPending, catalogIds, type ProductSlug } from '../config';
 
 interface Props {
   lang: Lang;
@@ -12,9 +12,10 @@ interface Props {
 const { lang, variant, product, tone = 'paper' } = Astro.props;
 const f = t(lang).form;
 const products = t(lang).product.pages;
+const catalog = t(lang).catalog;
 const id = (name: string) => `${variant}-${name}`;
 const pending = isPending(site.web3formsKey);
-const reason = variant === 'brochure' ? 'brochure' : variant === 'quote' ? 'quote' : 'demo';
+const reason = variant === 'brochure' ? 'brochure' : variant === 'quote' ? 'quote' : 'advice';
 const subject = `NecApp | ${f.reasons[reason]}${product ? ` | ${products[product].name}` : ''} | ${lang.toUpperCase()}`;
 const messages = {
   required: f.required,
@@ -99,15 +100,18 @@ const full = variant !== 'brochure';
             <label for={id('producto')}>{f.product}</label>
             <select id={id('producto')} name="producto">
               {Object.values(products).map((p) => (
-                <option>{p.name}</option>
+                <option value={p.name}>{p.name}</option>
               ))}
-              <option selected>{f.productUnknown}</option>
+              {catalogIds.map((c) => (
+                <option value={catalog[c].name}>{catalog[c].name}</option>
+              ))}
+              <option value={f.productUnknown} selected>{f.productUnknown}</option>
             </select>
           </div>
 
           <fieldset class="field reasons">
             <legend>{f.reason}</legend>
-            {(['demo', 'quote', 'brochure'] as const).map((r, i) => (
+            {(['advice', 'quote', 'brochure'] as const).map((r, i) => (
               <label class="choice">
                 <input type="radio" name="motivo" value={r} checked={i === 0} />
                 <span>{f.reasons[r]}</span>

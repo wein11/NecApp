@@ -3,7 +3,7 @@ const es = {
   meta: {
     title: 'NecApp | Software médico de clase mundial en Latinoamérica',
     description:
-      'Distribuidores oficiales de Vicon y NeuroEars en Latinoamérica: evaluación vestibular, rehabilitación y análisis de movimiento, con soporte en tu idioma.',
+      'Distribuidores oficiales de Vicon y NeuroEars en Latinoamérica: evaluación vestibular, rehabilitación y análisis de movimiento, con soporte en su idioma.',
   },
   nav: {
     solutions: 'Soluciones',
@@ -11,7 +11,7 @@ const es = {
     process: 'Cómo trabajamos',
     about: 'Nosotros',
     contact: 'Contacto',
-    cta: 'Solicitar demo',
+    cta: 'Contáctenos',
     home: 'Inicio',
     skip: 'Saltar al contenido',
     language: 'Idioma',
@@ -20,8 +20,8 @@ const es = {
     prefix: 'Software médico ',
     lines: ['de clase mundial', 'para el vértigo', 'para rehabilitar', 'para medir la marcha'],
     title: 'Software médico de clase mundial',
-    lead: 'Implementado en Latinoamérica. Llevamos a hospitales, universidades y consultorios las herramientas que usan los mejores centros del mundo, con instalación, capacitación y soporte en tu idioma.',
-    primary: 'Solicitar demo',
+    lead: 'Implementado en Latinoamérica. Llevamos a hospitales, universidades y consultorios las herramientas que usan los mejores centros del mundo, con instalación, capacitación y soporte en su idioma.',
+    primary: 'Contáctenos',
     secondary: 'Ver soluciones',
   },
   stage: {
@@ -58,7 +58,7 @@ const es = {
     groups: [
       { kind: 'Vicon', items: ['Nexus', 'Polygon'] },
       { kind: 'NeuroEars', items: ['Anna', 'Thera'] },
-      { kind: 'En regla', items: ['Soporte local en tu idioma'] },
+      { kind: 'En regla', items: ['Soporte local en su idioma'] },
     ],
     inUse: 'Ya en uso en hospitales de referencia de Buenos Aires.',
   },
@@ -166,18 +166,18 @@ const es = {
     paragraphs: [
       'NecApp nació para acercar a Latinoamérica el software médico que usan los centros de referencia del mundo.',
       'Somos distribuidores oficiales de Vicon y NeuroEars. Cada licencia que vendemos es legítima.',
-      'Pero el software solo sirve si alguien lo usa bien. Por eso no terminamos en la venta: instalamos, capacitamos a tu equipo y seguimos disponibles en tu idioma.',
+      'Pero el software solo sirve si alguien lo usa bien. Por eso no terminamos en la venta: instalamos, capacitamos a su equipo y seguimos disponibles en su idioma.',
     ],
     company: (legal: string, year: number | null, city: string | null) =>
       `NecApp es una empresa de ${legal}${year ? `, fundada en ${year}` : ''}${city ? ` en ${city}` : ''}.`,
     sign: 'Equipo NecApp',
   },
   contact: {
-    title: 'Solicita una demo',
-    statement: 'Cuéntanos qué necesitas evaluar, tratar o medir y te mostramos la herramienta indicada.',
+    title: 'Hable con un especialista',
+    statement: 'Cuéntenos qué necesita evaluar, rehabilitar o medir y le armamos una propuesta.',
     whatsapp: 'Escribir por WhatsApp',
     email: 'Enviar un email',
-    or: '¿Prefieres hablar directo?',
+    or: '¿Prefiere hablar directo?',
   },
   form: {
     name: 'Nombre y apellido',
@@ -185,7 +185,7 @@ const es = {
     phone: 'Teléfono',
     optional: 'opcional',
     institution: 'Institución o consultorio',
-    role: 'Tu rol',
+    role: 'Su rol',
     roles: [
       'Médico o médica',
       'Kinesiología o fisioterapia',
@@ -197,23 +197,23 @@ const es = {
     country: 'País',
     product: 'Producto de interés',
     productUnknown: 'Todavía no lo sé',
-    reason: '¿Qué necesitas?',
-    reasons: { demo: 'Una demo', quote: 'Una cotización', brochure: 'El folleto' },
+    reason: '¿Qué necesita?',
+    reasons: { advice: 'Asesoramiento', quote: 'Una propuesta o cotización', brochure: 'El folleto' },
     message: 'Mensaje',
     messagePlaceholder: 'Por ejemplo: el servicio, la cantidad de pacientes o el equipo que ya tienen.',
     submit: 'Enviar solicitud',
     sending: 'Enviando…',
-    success: '¡Gracias! Recibimos tu solicitud y te respondemos a la brevedad.',
-    error: 'No pudimos enviar el formulario. Revisa tu conexión e inténtalo de nuevo, o escríbenos por WhatsApp.',
-    required: 'Completa este campo.',
-    invalidEmail: 'Revisa el email: parece incompleto.',
-    privacy: 'Usamos tus datos solo para responder esta consulta.',
+    success: 'Gracias. Recibimos su solicitud y le respondemos a la brevedad.',
+    error: 'No pudimos enviar el formulario. Revise su conexión e inténtelo de nuevo, o escríbanos por WhatsApp.',
+    required: 'Complete este campo.',
+    invalidEmail: 'Revise el email: parece incompleto.',
+    privacy: 'Usamos sus datos solo para responder esta consulta.',
     brochureTitle: 'Descargar el folleto',
-    brochureText: 'Déjanos tu email y te enviamos el folleto completo.',
+    brochureText: 'Déjenos su email y le enviamos el folleto completo.',
     brochureSubmit: 'Recibir el folleto',
-    brochureSuccess: 'Listo. Te enviamos el folleto a tu email.',
+    brochureSuccess: 'Listo. Le enviamos el folleto a su email.',
     quoteTitle: 'Pedir cotización',
-    pending: 'Formulario en configuración: mientras tanto, escríbenos por WhatsApp o email.',
+    pending: 'Formulario en configuración: mientras tanto, escríbanos por WhatsApp o email.',
   },
   catalog: {
     markerless: { name: 'Nexus Markerless', text: 'Captura de movimiento sin marcadores con cámaras Vanguard, que también permite capturar con y sin marcadores en el mismo ensayo. Los keypoints se pueden exportar.' },
@@ -233,7 +233,7 @@ const es = {
     fda: (n: string) => `Autorización FDA 510(k) ${n}`,
     features: 'Qué hace',
     audience: 'Para quién es',
-    needs: 'Qué necesitas',
+    needs: 'Qué necesita',
     related: 'Se complementa con',
     pages: {
       anna: {
@@ -377,11 +377,11 @@ const es = {
     rights: 'Todos los derechos reservados.',
   },
   cookies: {
-    text: 'Usamos cookies de medición para saber qué contenidos son útiles. ¿Nos permites usarlas?',
+    text: 'Usamos cookies de medición para saber qué contenidos son útiles. ¿Nos permite usarlas?',
     accept: 'Aceptar',
     reject: 'Rechazar',
   },
-  whatsappFloat: 'Escríbenos por WhatsApp',
+  whatsappFloat: 'Escríbanos por WhatsApp',
 };
 
 export default es;
