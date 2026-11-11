@@ -88,6 +88,34 @@ const es = {
     ],
     more: (name: string) => `Conocer ${name}`,
     quote: 'Pedir cotización',
+    consult: 'Consultar',
+    pages: {
+      vestibular: {
+        title: 'Equilibrio y vértigo',
+        lead: 'Anna y Thera forman un circuito para el paciente vestibular: una asiste en la evaluación y la otra acompaña la rehabilitación. Lo adaptamos a su servicio y a los equipos que ya tiene.',
+        stepsTitle: 'Cómo lo acompañamos',
+        steps: [
+          ['Asesoramiento', 'Conversamos sobre su servicio, los pacientes que atiende y los equipos con los que cuenta.'],
+          ['Propuesta a medida', 'Armamos la combinación de productos y el alcance que corresponden a su caso.'],
+          ['Implementación y acompañamiento', 'Instalación, capacitación del equipo y soporte local en su idioma.'],
+        ],
+        featuredTitle: 'Los productos de esta solución',
+        featured: ['anna', 'thera'],
+      },
+      motion: {
+        title: 'Análisis de movimiento',
+        lead: 'Vicon es el estándar para medir cómo se mueve el cuerpo. Le ayudamos a elegir y a poner en marcha lo que su laboratorio necesita, desde la captura hasta el informe.',
+        stepsTitle: 'Cómo lo acompañamos',
+        steps: [
+          ['Asesoramiento', 'Conversamos sobre qué quiere medir, en qué espacio y con qué equipos cuenta.'],
+          ['Propuesta a medida', 'Armamos la combinación de productos y el alcance que corresponden a su caso.'],
+          ['Implementación y acompañamiento', 'Instalación, capacitación del equipo y soporte local en su idioma.'],
+        ],
+        featuredTitle: 'Los productos de esta solución',
+        featured: ['captureu', 'nexus', 'reports'],
+        moreTitle: 'Más del catálogo de Vicon',
+      },
+    },
   },
   audience: {
     lead: 'Para',

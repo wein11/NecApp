@@ -1,5 +1,5 @@
 ---
-import { t, homePath, productPath, productSlugs, type Lang } from '../i18n';
+import { t, homePath, productPath, productSlugs, solutionIds, solutionPath, type Lang } from '../i18n';
 import { site, isPending } from '../config';
 
 interface Props {
@@ -21,6 +21,7 @@ const mail = isPending(site.email) ? null : site.email;
     </ul>
     <ul class="links">
       <li><a href={`${home}#soluciones`}>{d.nav.solutions}</a></li>
+      {solutionIds.map((id) => <li><a href={solutionPath(lang, id)}>{d.solutions.pages[id].title}</a></li>)}
       <li><a href={`${home}#como-trabajamos`}>{d.nav.process}</a></li>
       <li><a href={`${home}#nosotros`}>{d.nav.about}</a></li>
       <li><a href={`${home}#contacto`}>{d.nav.contact}</a></li>

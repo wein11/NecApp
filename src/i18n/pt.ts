@@ -83,6 +83,34 @@ const pt: Dict = {
     ],
     more: (name) => `Conhecer ${name}`,
     quote: 'Pedir orçamento',
+    consult: 'Consultar',
+    pages: {
+      vestibular: {
+        title: 'Equilíbrio e vertigem',
+        lead: 'Anna e Thera formam um circuito para o paciente vestibular: um auxilia na avaliação e o outro acompanha a reabilitação. Nós o adaptamos ao seu serviço e aos equipamentos que você já tem.',
+        stepsTitle: 'Como acompanhamos você',
+        steps: [
+          ['Consultoria', 'Conversamos sobre o seu serviço, os pacientes que você atende e os equipamentos disponíveis.'],
+          ['Proposta sob medida', 'Montamos a combinação de produtos e o escopo que atendem ao seu caso.'],
+          ['Implementação e acompanhamento', 'Instalação, capacitação da equipe e suporte local no seu idioma.'],
+        ],
+        featuredTitle: 'Os produtos desta solução',
+        featured: ['anna', 'thera'],
+      },
+      motion: {
+        title: 'Análise de movimento',
+        lead: 'A Vicon é o padrão para medir como o corpo se move. Ajudamos você a escolher e a colocar em funcionamento o que o seu laboratório precisa, da captura ao relatório.',
+        stepsTitle: 'Como acompanhamos você',
+        steps: [
+          ['Consultoria', 'Conversamos sobre o que você quer medir, em que espaço e com quais equipamentos.'],
+          ['Proposta sob medida', 'Montamos a combinação de produtos e o escopo que atendem ao seu caso.'],
+          ['Implementação e acompanhamento', 'Instalação, capacitação da equipe e suporte local no seu idioma.'],
+        ],
+        featuredTitle: 'Os produtos desta solução',
+        featured: ['captureu', 'nexus', 'reports'],
+        moreTitle: 'Mais do catálogo da Vicon',
+      },
+    },
   },
   audience: {
     lead: 'Para',

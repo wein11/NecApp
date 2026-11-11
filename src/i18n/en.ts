@@ -83,6 +83,34 @@ const en: Dict = {
     ],
     more: (name) => `Explore ${name}`,
     quote: 'Request a quote',
+    consult: 'Inquire',
+    pages: {
+      vestibular: {
+        title: 'Balance and vertigo',
+        lead: 'Anna and Thera make up a circuit for the vestibular patient: one assists with the assessment and the other supports rehabilitation. We adapt it to your service and the equipment you already have.',
+        stepsTitle: 'How we support you',
+        steps: [
+          ['Advisory', 'We talk through your service, the patients you see and the equipment you have.'],
+          ['Tailored proposal', 'We put together the combination of products and the scope that fit your case.'],
+          ['Implementation and support', 'Installation, team training and local support in your language.'],
+        ],
+        featuredTitle: 'The products in this solution',
+        featured: ['anna', 'thera'],
+      },
+      motion: {
+        title: 'Motion analysis',
+        lead: 'Vicon is the standard for measuring how the body moves. We help you choose and set up what your lab needs, from capture to report.',
+        stepsTitle: 'How we support you',
+        steps: [
+          ['Advisory', 'We talk through what you want to measure, in what space and with what equipment.'],
+          ['Tailored proposal', 'We put together the combination of products and the scope that fit your case.'],
+          ['Implementation and support', 'Installation, team training and local support in your language.'],
+        ],
+        featuredTitle: 'The products in this solution',
+        featured: ['captureu', 'nexus', 'reports'],
+        moreTitle: 'More from the Vicon catalog',
+      },
+    },
   },
   audience: {
     lead: 'For',

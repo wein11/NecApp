@@ -1,0 +1,12 @@
+---
+import Solution from '../../../views/Solution.astro';
+import { solutionIds, solutionSlug } from '../../../i18n';
+
+export function getStaticPaths() {
+  return solutionIds.map((id) => ({ params: { id: solutionSlug.en[id] }, props: { id } }));
+}
+
+const { id } = Astro.props;
+---
+
+<Solution lang="en" id={id} />
