@@ -240,6 +240,7 @@ const en: Dict = {
         features: [
           'Recording of both eyes with a virtual reality headset and infrared cameras, no dark room needed',
           'Baseline, oculomotor, positional and caloric tests',
+          'Video head impulse test (vHIT)',
           'Subjective visual vertical and horizontal',
           'The algorithm marks nystagmus and the clinician reviews, edits and confirms it',
           'Test menus you can customize for each service',

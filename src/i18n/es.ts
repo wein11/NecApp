@@ -247,6 +247,7 @@ const es = {
         features: [
           'Registro de ambos ojos con visor de realidad virtual y cámaras infrarrojas, sin cuarto oscuro',
           'Pruebas basales, oculomotoras, posicionales y calórica',
+          'Prueba de impulso cefálico (vHIT)',
           'Vertical y horizontal visual subjetiva',
           'El algoritmo marca los nistagmos y el profesional los revisa, los edita y los confirma',
           'Menús de pruebas personalizables para cada servicio',

@@ -240,6 +240,7 @@ const pt: Dict = {
         features: [
           'Registro dos dois olhos com óculos de realidade virtual e câmeras infravermelhas, sem sala escura',
           'Provas basais, oculomotoras, posicionais e calórica',
+          'Teste do impulso cefálico em vídeo (vHIT)',
           'Vertical e horizontal visual subjetiva',
           'O algoritmo marca os nistagmos e o profissional os revisa, edita e confirma',
           'Menus de provas personalizáveis para cada serviço',
