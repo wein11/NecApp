@@ -14,7 +14,9 @@ const img = (name: string, w: number, h: number): Shot => ({ src: `/img/${name}.
 export const productPhoto: Record<ProductSlug, Shot> = {
   anna: img('anna', 849, 737),
   thera: img('thera', 874, 726),
+  captureu: img('vicon7', 540, 540),
   nexus: img('vicon6', 540, 540),
+  reports: img('polygon1', 600, 317),
   polygon: img('polygon1', 600, 317),
 };
 
@@ -22,7 +24,9 @@ export const productPhoto: Record<ProductSlug, Shot> = {
 export const gallery: Record<ProductSlug, Shot[]> = {
   anna: [1, 2, 3, 4].map((i) => img(`anna_en_${i}`, 1600, 900)).concat(img('anna_en_5', 1080, 608)),
   thera: [1, 2, 3, 4, 5].map((i) => img(`thera_en_${i}`, 1600, 900)),
+  captureu: [img('vicon7', 540, 540)],
   nexus: [img('vicon10', 510, 510), img('vicon1', 500, 700), img('vicon8', 510, 510), img('vicon2', 540, 491), img('vicon7', 540, 540)],
+  reports: [img('polygon1', 600, 317)],
   polygon: [img('polygon1', 600, 317), img('vicon4', 540, 540), img('vicon11', 510, 510)],
 };
 
@@ -30,7 +34,9 @@ export const gallery: Record<ProductSlug, Shot[]> = {
 export const stack: Record<ProductSlug, Shot> = {
   anna: img('anna_en_5', 1080, 608),
   thera: img('thera_en_1', 1600, 900),
+  captureu: img('vicon7', 540, 540),
   nexus: img('vicon10', 510, 510),
+  reports: img('polygon1', 600, 317),
   polygon: img('polygon1', 600, 317),
 };
 

@@ -22,7 +22,7 @@ export const company = {
   city: null as string | null,
 };
 
-export type ProductSlug = 'anna' | 'thera' | 'nexus' | 'polygon';
+export type ProductSlug = 'anna' | 'thera' | 'captureu' | 'nexus' | 'reports' | 'polygon';
 
 // Registro regulatorio por producto. Solo Anna lo declara: ningún otro producto ni texto general lo menciona.
 export interface Regulatory {

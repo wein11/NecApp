@@ -38,4 +38,4 @@ const solutionBase: Record<Lang, string> = {
 
 export const solutionPath = (lang: Lang, id: SolutionId) => `${solutionBase[lang]}${solutionSlug[lang][id]}/`;
 
-export const productSlugs: ProductSlug[] = ['anna', 'thera', 'nexus', 'polygon'];
+export const productSlugs: ProductSlug[] = ['anna', 'thera', 'captureu', 'nexus', 'reports', 'polygon'];

@@ -1,13 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import LeadForm from '../components/LeadForm.astro';
-import Stage from '../components/react/Stage.jsx';
 import AnimatedContent from '../components/react/AnimatedContent.jsx';
 import { t, langs, homePath, productPath, type Lang } from '../i18n';
-import { stageText } from '../i18n/stage';
 import { productPhoto, gallery } from '../data/media';
 import { regulatory, type ProductSlug } from '../config';
-import type { SignalId } from '../scripts/signals';
 
 interface Props {
   lang: Lang;
@@ -19,7 +16,6 @@ const d = t(lang);
 const p = d.product.pages[slug];
 const related = d.product.pages[p.related as ProductSlug];
 const alternates = Object.fromEntries(langs.map((l) => [l, productPath(l, slug)])) as Record<Lang, string>;
-const signal = p.signal as SignalId;
 const reg = regulatory[slug];
 const photo = productPhoto[slug];
 const shots = gallery[slug];
@@ -58,7 +54,7 @@ const jsonLd = [
 <Base lang={lang} title={title} description={description} alternates={alternates} jsonLd={jsonLd}>
   <div class="split">
     <div class="column">
-      <section class="intro" data-signal-section={signal} aria-labelledby="p-title">
+      <section class="intro" aria-labelledby="p-title">
         <h1 id="p-title">{p.name}</h1>
         <p class="tagline">{p.tagline}</p>
         <p class="lead">{p.lead}</p>
@@ -89,11 +85,7 @@ const jsonLd = [
         </div>
       </section>
 
-      <figure class="photo" data-signal-section={signal}>
-        <img src={photo.src} alt={photoAlt} width={photo.w} height={photo.h} />
-      </figure>
-
-      <section class="block" data-signal-section={signal} aria-labelledby="f-title">
+      <section class="block" aria-labelledby="f-title">
         <AnimatedContent client:load {...enter}>
           <h2 id="f-title">{d.product.features}</h2>
           <ul class="features">
@@ -102,7 +94,7 @@ const jsonLd = [
         </AnimatedContent>
       </section>
 
-      <section class="block" data-signal-section={signal} aria-labelledby="a-title">
+      <section class="block" aria-labelledby="a-title">
         <AnimatedContent client:load {...enter} className="two">
           <div>
             <h2 id="a-title">{d.product.audience}</h2>
@@ -119,7 +111,7 @@ const jsonLd = [
         </AnimatedContent>
       </section>
 
-      <section class="block" data-signal-section={signal} aria-label={p.name}>
+      <section class="block" aria-label={p.name}>
         <p class="note">{p.note}</p>
         <p class="related">
           {d.product.related}{' '}
@@ -131,7 +123,9 @@ const jsonLd = [
       </section>
     </div>
 
-    <Stage client:load initial={signal} tabs={[signal]} text={stageText(lang)} />
+    <figure class="photo">
+      <img src={photo.src} alt={photoAlt} width={photo.w} height={photo.h} />
+    </figure>
   </div>
 
   <section class="gallery" aria-labelledby="g-title">
@@ -257,15 +251,18 @@ const jsonLd = [
   }
 
   .photo {
-    margin: 0 0 clamp(72px, 9vw, 128px);
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100svh - var(--header-h));
+    margin: 0;
+    background: var(--paper-2);
   }
 
   .photo img {
+    display: block;
     width: 100%;
-    height: auto;
-    max-height: 80svh;
+    height: 100%;
     object-fit: cover;
-    background: #fbfcfd;
   }
 
   .block {
@@ -436,10 +433,11 @@ const jsonLd = [
       flex-direction: column-reverse;
     }
 
-    .column {
-      position: relative;
-      z-index: 1;
-      background: var(--paper);
+    .photo {
+      position: static;
+      height: auto;
+      width: 100%;
+      height: min(60svh, 75vw);
     }
 
     .intro {
