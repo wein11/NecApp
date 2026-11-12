@@ -121,36 +121,36 @@ const pt: Dict = {
   audience: {
     lead: 'Para',
     words: ['hospitais', 'universidades', 'alto rendimento', 'consultórios'],
-    photoAlt: 'Corredora com marcadores de captura de movimento em uma esteira',
+    photoAlts: ['Profissional avaliando uma paciente com os óculos do Anna', 'Corredora em plena arrancada em uma pista', 'Atleta com marcadores de captura de movimento em posição de largada', 'Profissional realizando reabilitação vestibular com Thera no consultório'],
     title: 'Para quem',
     groups: [
       {
         name: 'Hospitais e centros de reabilitação',
         rows: [
-          ['Otorrinolaringologia e neurologia', 'Anna'],
-          ['Reabilitação vestibular', 'Thera'],
-          ['Laboratórios de marcha', 'Nexus · Polygon'],
+          ['Otorrinolaringologia e neurologia', 'Anna · Thera'],
+          ['Fonoaudiologia e audiologia', 'Anna · Thera'],
+          ['Laboratórios de marcha', 'Nexus · Câmeras'],
         ],
       },
       {
         name: 'Universidades e pesquisa',
         rows: [
-          ['Biomecânica e ciências do movimento', 'Nexus'],
+          ['Biomecânica e ciências do movimento', 'Nexus · Câmeras'],
           ['Pesquisa vestibular', 'Anna · Thera'],
         ],
       },
       {
         name: 'Esporte e alto rendimento',
         rows: [
-          ['Análise do gesto esportivo', 'Nexus'],
-          ['Relatórios de marcha para a equipe médica', 'Polygon'],
+          ['Análise do gesto esportivo', 'Capture.U'],
+          ['Laboratórios de biomecânica esportiva', 'Nexus · Câmeras'],
         ],
       },
       {
         name: 'Profissionais independentes',
         rows: [
-          ['Fonoaudiologia e audiologia', 'Anna'],
-          ['Fisioterapia em consultório', 'Thera'],
+          ['Fisioterapia vestibular', 'Anna · Thera'],
+          ['Fisioterapia em consultório', 'Capture.U'],
         ],
       },
     ],

@@ -15,6 +15,7 @@ export default function AudienceTitle({ lead, words, id }) {
         staggerDuration={0.02}
         splitLevelClassName="audience-split"
         rotationInterval={2400}
+        onNext={(index) => window.dispatchEvent(new CustomEvent('audience:change', { detail: index }))}
       />
     </h2>
   );

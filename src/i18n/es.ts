@@ -137,36 +137,36 @@ const es = {
   audience: {
     lead: 'Para',
     words: ['hospitales', 'universidades', 'alto rendimiento', 'consultorios'],
-    photoAlt: 'Corredora con marcadores de captura de movimiento en una cinta',
+    photoAlts: ['Profesional evaluando a una paciente con el visor de Anna', 'Corredora en plena arrancada sobre una pista', 'Atleta con marcadores de captura de movimiento en posición de largada', 'Profesional realizando rehabilitación vestibular con Thera en el consultorio'],
     title: 'Para quién',
     groups: [
       {
         name: 'Hospitales y centros de rehabilitación',
         rows: [
-          ['Otorrinolaringología y neurología', 'Anna'],
-          ['Rehabilitación vestibular', 'Thera'],
-          ['Laboratorios de marcha', 'Nexus · Polygon'],
+          ['Otorrinolaringología y neurología', 'Anna · Thera'],
+          ['Fonoaudiología y audiología', 'Anna · Thera'],
+          ['Laboratorios de marcha', 'Nexus · Cámaras'],
         ],
       },
       {
         name: 'Universidades e investigación',
         rows: [
-          ['Biomecánica y ciencias del movimiento', 'Nexus'],
+          ['Biomecánica y ciencias del movimiento', 'Nexus · Cámaras'],
           ['Investigación vestibular', 'Anna · Thera'],
         ],
       },
       {
         name: 'Deporte y alto rendimiento',
         rows: [
-          ['Análisis del gesto deportivo', 'Nexus'],
-          ['Informes de marcha para el equipo médico', 'Polygon'],
+          ['Análisis del gesto deportivo', 'Capture.U'],
+          ['Laboratorios de biomecánica deportiva', 'Nexus · Cámaras'],
         ],
       },
       {
         name: 'Profesionales independientes',
         rows: [
-          ['Fonoaudiología y audiología', 'Anna'],
-          ['Kinesiología en consultorio', 'Thera'],
+          ['Kinesiología vestibular', 'Anna · Thera'],
+          ['Kinesiología en consultorio', 'Capture.U'],
         ],
       },
     ],

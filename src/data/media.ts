@@ -48,7 +48,15 @@ export const logos = {
   thera: img('neurearstheralogo', 640, 113),
 };
 
-export const audiencePhoto = img('vicon11', 510, 510);
+// Fotos del selector "Para quién", en el mismo orden que audience.words:
+// hospitales (anna), universidades (vicon10: corredora, ciencias del movimiento),
+// alto rendimiento (vicon6: atleta con marcadores), consultorios (thera).
+export const audiencePhotos: Shot[] = [
+  img('anna', 849, 737),
+  img('vicon10', 510, 510),
+  img('vicon6', 540, 540),
+  img('thera', 874, 726),
+];
 
 // Foto de cada bloque gemelo del hero (una por línea de servicio).
 export const linePhoto: Record<SolutionId, Shot> = {

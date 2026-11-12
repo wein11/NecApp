@@ -121,36 +121,36 @@ const en: Dict = {
   audience: {
     lead: 'For',
     words: ['hospitals', 'universities', 'high performance', 'private practices'],
-    photoAlt: 'Runner with motion capture markers on a treadmill',
+    photoAlts: ['Clinician assessing a patient wearing the Anna headset', 'Runner mid-sprint on a track', 'Athlete with motion capture markers in a starting position', 'Clinician delivering vestibular rehabilitation with Thera in a private practice'],
     title: 'Who it is for',
     groups: [
       {
         name: 'Hospitals and rehabilitation centres',
         rows: [
-          ['ENT and neurology', 'Anna'],
-          ['Vestibular rehabilitation', 'Thera'],
-          ['Gait laboratories', 'Nexus · Polygon'],
+          ['ENT and neurology', 'Anna · Thera'],
+          ['Speech and audiology', 'Anna · Thera'],
+          ['Gait laboratories', 'Nexus · Cameras'],
         ],
       },
       {
         name: 'Universities and research',
         rows: [
-          ['Biomechanics and movement science', 'Nexus'],
+          ['Biomechanics and movement science', 'Nexus · Cameras'],
           ['Vestibular research', 'Anna · Thera'],
         ],
       },
       {
         name: 'Sport and high performance',
         rows: [
-          ['Sports technique analysis', 'Nexus'],
-          ['Gait reports for the medical team', 'Polygon'],
+          ['Sports technique analysis', 'Capture.U'],
+          ['Sports biomechanics laboratories', 'Nexus · Cameras'],
         ],
       },
       {
         name: 'Independent professionals',
         rows: [
-          ['Audiology', 'Anna'],
-          ['Physiotherapy practice', 'Thera'],
+          ['Vestibular physiotherapy', 'Anna · Thera'],
+          ['Physiotherapy practice', 'Capture.U'],
         ],
       },
     ],
