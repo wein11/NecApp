@@ -40,7 +40,7 @@ const jsonLd = [
 ---
 
 <Base lang={lang} title={title} description={clip(s.lead)} alternates={alternates} jsonLd={jsonLd}>
-  <section class="intro" aria-labelledby="s-title">
+  <section class="intro" aria-labelledby="s-title" data-enter>
     <h1 id="s-title">{s.title}</h1>
     <p class="lead">{s.lead}</p>
     <div class="actions">
@@ -50,7 +50,7 @@ const jsonLd = [
 
   <section class="steps-block" aria-labelledby="st-title">
     <h2 id="st-title">{s.stepsTitle}</h2>
-    <ol class="steps">
+    <ol class="steps" data-enter>
       {
         s.steps.map(([name, text]) => (
           <li>
@@ -64,7 +64,7 @@ const jsonLd = [
 
   <section class="featured" aria-labelledby="ft-title">
     <h2 id="ft-title">{s.featuredTitle}</h2>
-    <ul class="big">
+    <ul class="big" data-enter>
       {
         featured.map((slug) => {
           const p = d.product.pages[slug];
@@ -89,7 +89,7 @@ const jsonLd = [
     grid.length > 0 && (
       <section class="more" aria-labelledby="mr-title">
         <h2 id="mr-title">{s.moreTitle}</h2>
-        <ul class="small">
+        <ul class="small" data-enter>
           {grid.map((key) => {
             if (key === 'polygon') {
               const p = d.product.pages.polygon;
@@ -269,7 +269,7 @@ const jsonLd = [
   }
 
   .small-card p {
-    font-size: var(--step-small);
+    font-size: 1rem;
     color: var(--ink-soft);
   }
 

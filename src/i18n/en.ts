@@ -63,7 +63,7 @@ const en: Dict = {
       nexus: 'Athlete with motion capture markers in a starting position',
       polygon: 'Gait analysis report in Polygon',
       captureu: 'Motion analysis with a tablet',
-      reports: 'Gait analysis report in Polygon',
+      reports: 'Gait analysis report',
     },
     more: (name) => `Explore ${name}`,
     quote: 'Request a quote',
@@ -83,7 +83,7 @@ const en: Dict = {
       },
       motion: {
         title: 'Motion analysis',
-        lead: 'Vicon is the standard for measuring how the body moves. We help you choose and set up what your lab needs, from capture to report.',
+        lead: 'Vicon builds systems for measuring how the body moves. We help you choose and set up what your lab needs, from capture to report.',
         stepsTitle: 'How we support you',
         steps: [
           ['Advisory', 'We talk through what you want to measure, in what space and with what equipment.'],
@@ -175,7 +175,7 @@ const en: Dict = {
   about: {
     title: 'About us',
     paragraphs: [
-      'NecApp was founded to bring Latin America the medical software used by the world’s reference centres.',
+      'NecApp was founded to bring Latin America the technology used by the world’s reference centres.',
       'We are the official distributor of Vicon and NeuroEars. Every licence we sell is genuine.',
       'But software only helps when it is used well. So the sale is where we start: we install, train your team and stay available in your language.',
     ],
@@ -270,6 +270,7 @@ const en: Dict = {
         needs: [
           'Virtual reality headset with eye-tracking cameras',
           'PC and monitor',
+          'Caloric stimulation equipment, for the caloric test (purchased separately)',
           'Professional trained in the test and in interpreting the results',
         ],
         note: 'Anna assists the professional in assessing vestibular disorders. The diagnosis is always the physician\'s responsibility.',
@@ -401,7 +402,7 @@ const en: Dict = {
         ],
         note: 'Nexus Reports is not a medical device and is not for diagnosis. It is used inside Nexus.',
         gallery: [
-          'Gait analysis report in Polygon',
+          'Gait analysis report',
         ],
         related: 'nexus',
       },

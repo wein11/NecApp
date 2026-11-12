@@ -6,7 +6,10 @@ export function initAudience(): void {
   window.addEventListener('audience:change', (e) => {
     const index = String((e as CustomEvent<number>).detail);
     imgs.forEach((img) => {
-      img.dataset.active = String(img.dataset.index === index);
+      const active = img.dataset.index === index;
+      img.dataset.active = String(active);
+      if (active) img.removeAttribute('aria-hidden');
+      else img.setAttribute('aria-hidden', 'true');
     });
   });
 }

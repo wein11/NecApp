@@ -2,19 +2,28 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-// --header-h (84px) + 16px, igual que scroll-padding-top en global.css
-const ANCHOR_OFFSET = -100;
-
 export function initScroll(): void {
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
 
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const lenis = new Lenis({ anchors: { offset: ANCHOR_OFFSET }, lerp: 0.1 });
+    const lenis = new Lenis({ anchors: true, lerp: 0.1 });
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (t: number) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+
+    // entrance motion for solution pages; content stays visible if this block never runs
+    const enter = gsap.utils.toArray<HTMLElement>('[data-enter] > *');
+    if (enter.length) {
+      gsap.set(enter, { opacity: 0, y: 32 });
+      ScrollTrigger.batch(enter, {
+        once: true,
+        start: 'top 85%',
+        onEnter: (els) =>
+          gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08 }),
+      });
+    }
 
     // (a) both line photos share the same parallax range
     const imgs = gsap.utils.toArray<HTMLElement>('[data-parallax] img');

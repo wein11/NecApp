@@ -166,6 +166,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
             data-aud
             data-index={i}
             data-active={i === 0 ? 'true' : 'false'}
+            aria-hidden={i === 0 ? undefined : 'true'}
           />
         ))
       }
@@ -281,6 +282,13 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
 
   .hero :global(.text-type__prefix) {
     display: block;
+    white-space: normal;
+  }
+
+  @media (max-width: 599px) {
+    .hero :global(.hero-title) {
+      min-height: 3.15em;
+    }
   }
 
   .hero :global(.text-type__content > span:not(.text-type__prefix)) {
@@ -323,7 +331,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
 
   .line {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
     min-height: clamp(260px, 38vh, 340px);
     background: var(--paper-2);
   }
@@ -354,7 +362,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
   }
 
   .line-title {
-    font-size: var(--step-sub);
+    font-size: clamp(1.375rem, 1rem + 0.8vw, 1.625rem);
     line-height: 1.12;
   }
 
@@ -925,6 +933,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
     }
 
     .slip-line {
+      left: 10px;
       top: 32px;
       bottom: 56px;
     }

@@ -63,7 +63,7 @@ const pt: Dict = {
       nexus: 'Atleta com marcadores de captura de movimento em posição de largada',
       polygon: 'Relatório de análise de marcha no Polygon',
       captureu: 'Análise de movimento com tablet',
-      reports: 'Relatório de análise de marcha no Polygon',
+      reports: 'Relatório de análise de marcha',
     },
     more: (name) => `Conhecer ${name}`,
     quote: 'Pedir orçamento',
@@ -83,7 +83,7 @@ const pt: Dict = {
       },
       motion: {
         title: 'Análise de movimento',
-        lead: 'A Vicon é o padrão para medir como o corpo se move. Ajudamos você a escolher e a colocar em funcionamento o que o seu laboratório precisa, da captura ao relatório.',
+        lead: 'A Vicon desenvolve sistemas para medir como o corpo se move. Ajudamos você a escolher e a colocar em funcionamento o que o seu laboratório precisa, da captura ao relatório.',
         stepsTitle: 'Como acompanhamos você',
         steps: [
           ['Consultoria', 'Conversamos sobre o que você quer medir, em que espaço e com quais equipamentos.'],
@@ -175,7 +175,7 @@ const pt: Dict = {
   about: {
     title: 'Quem somos',
     paragraphs: [
-      'A NecApp nasceu para aproximar da América Latina o software médico usado pelos centros de referência do mundo.',
+      'A NecApp nasceu para aproximar da América Latina a tecnologia usada pelos centros de referência do mundo.',
       'Somos distribuidores oficiais da Vicon e da NeuroEars. Cada licença que vendemos é legítima.',
       'Mas software só ajuda quando é bem usado. Por isso a venda é só o começo: instalamos, treinamos a sua equipe e seguimos disponíveis no seu idioma.',
     ],
@@ -270,6 +270,7 @@ const pt: Dict = {
         needs: [
           'Óculos de realidade virtual com câmeras de rastreamento ocular',
           'PC e monitor',
+          'Equipamento de estimulação calórica, para a prova calórica (adquirido à parte)',
           'Profissional treinado no exame e na interpretação dos resultados',
         ],
         note: 'A Anna auxilia o profissional na avaliação de distúrbios vestibulares. O diagnóstico é sempre responsabilidade do médico.',
@@ -401,7 +402,7 @@ const pt: Dict = {
         ],
         note: 'O Nexus Reports não é um dispositivo médico nem serve para diagnóstico. É usado dentro do Nexus.',
         gallery: [
-          'Relatório de análise de marcha no Polygon',
+          'Relatório de análise de marcha',
         ],
         related: 'nexus',
       },

@@ -72,7 +72,7 @@ const es = {
       nexus: 'Atleta con marcadores de captura de movimiento en posición de largada',
       polygon: 'Informe de análisis de marcha en Polygon',
       captureu: 'Análisis de movimiento con tableta',
-      reports: 'Informe de análisis de marcha en Polygon',
+      reports: 'Informe de análisis de marcha',
     },
     more: (name: string) => `Conocer ${name}`,
     quote: 'Pedir cotización',
@@ -92,7 +92,7 @@ const es = {
       },
       motion: {
         title: 'Análisis de movimiento',
-        lead: 'Vicon es el estándar para medir cómo se mueve el cuerpo. Le ayudamos a elegir y a poner en marcha lo que su laboratorio necesita, desde la captura hasta el informe.',
+        lead: 'Vicon desarrolla sistemas para medir cómo se mueve el cuerpo. Le ayudamos a elegir y a poner en marcha lo que su laboratorio necesita, desde la captura hasta el informe.',
         stepsTitle: 'Cómo lo acompañamos',
         steps: [
           ['Asesoramiento', 'Conversamos sobre qué quiere medir, en qué espacio y con qué equipos cuenta.'],
@@ -158,7 +158,7 @@ const es = {
           ['Asesoramiento con un especialista', 'Orientación inicial'],
           ['Relevamiento de su necesidad', 'Según su servicio'],
           ['Propuesta a medida', 'Por escrito'],
-          ['Demostración si la solicita', 'Opcional'],
+          ['Demostración, si la solicita', 'Opcional'],
         ],
       },
       {
@@ -186,7 +186,7 @@ const es = {
   about: {
     title: 'Quiénes somos',
     paragraphs: [
-      'NecApp nació para acercar a Latinoamérica el software médico que usan los centros de referencia del mundo.',
+      'NecApp nació para acercar a Latinoamérica la tecnología que usan los centros de referencia del mundo.',
       'Somos distribuidores oficiales de Vicon y NeuroEars. Cada licencia que vendemos es legítima.',
       'Pero el software solo sirve si alguien lo usa bien. Por eso no terminamos en la venta: instalamos, capacitamos a su equipo y seguimos disponibles en su idioma.',
     ],
@@ -281,6 +281,7 @@ const es = {
         needs: [
           'Visor de realidad virtual con cámaras de seguimiento ocular',
           'PC y monitor',
+          'Equipo de estimulación calórica, para la prueba calórica (se adquiere aparte)',
           'Profesional capacitado en la prueba y la interpretación de resultados',
         ],
         note: 'Anna asiste al profesional en la evaluación de trastornos vestibulares. El diagnóstico es siempre responsabilidad del médico.',
@@ -412,7 +413,7 @@ const es = {
         ],
         note: 'Nexus Reports no es un dispositivo médico ni sirve para diagnóstico. Se usa dentro de Nexus.',
         gallery: [
-          'Informe de análisis de marcha en Polygon',
+          'Informe de análisis de marcha',
         ],
         related: 'nexus',
       },

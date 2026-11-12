@@ -34,7 +34,7 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: `${p.maker} ${p.name}`,
-    applicationCategory: 'HealthApplication',
+    applicationCategory: slug === 'anna' || slug === 'thera' ? 'HealthApplication' : 'BusinessApplication',
     description: p.lead,
     brand: { '@type': 'Brand', name: p.maker },
     ...(reg?.fda510k ? { additionalProperty: [{ '@type': 'PropertyValue', name: 'FDA 510(k)', value: reg.fda510k }] } : {}),
