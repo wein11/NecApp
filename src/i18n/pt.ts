@@ -168,13 +168,16 @@ const pt: Dict = {
       {
         name: 'Antes de decidir',
         rows: [
-          ['Demonstração do software', 'Para a sua equipe'],
-          ['Proposta sob medida', 'Para o seu serviço'],
+          ['Assessoria de um especialista', 'Orientação inicial'],
+          ['Levantamento da sua necessidade', 'Para o seu serviço'],
+          ['Proposta sob medida', 'Por escrito'],
+          ['Demonstração se solicitada', 'Opcional'],
         ],
       },
       {
         name: 'Implantação',
         rows: [
+          ['Fornecimento de software e equipamentos', 'Licenças legítimas'],
           ['Instalação e configuração', 'Chave na mão'],
           ['Treinamento da equipe', 'No seu idioma'],
         ],
@@ -183,7 +186,8 @@ const pt: Dict = {
         name: 'Depois',
         rows: [
           ['Suporte técnico local', 'No seu idioma'],
-          ['Acompanhamento da implantação', 'NecApp'],
+          ['Visitas e resposta a dúvidas', 'Quando precisar'],
+          ['Acompanhamento, ampliações e renovações', 'NecApp'],
         ],
       },
     ],

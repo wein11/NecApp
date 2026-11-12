@@ -175,31 +175,35 @@ const es = {
     title: 'Nuestros productos',
     text: 'Cuatro herramientas de fabricantes de referencia, con el mismo equipo local detrás para instalarlas, enseñar a usarlas y responder cuando hace falta.',
     stackLabel: 'Productos de NecApp',
-    hint: 'Arrastra la tarjeta del frente o espera a que cambie sola.',
+    hint: 'Arrastre la tarjeta del frente o espere a que cambie sola.',
   },
   process: {
     title: 'Cómo trabajamos',
-    text: 'Te entregamos el sistema funcionando, con tu equipo capacitado y alguien que responde en tu idioma cuando lo necesitas.',
+    text: 'Le entregamos el sistema funcionando, con su equipo capacitado y alguien que responde en su idioma cuando lo necesite.',
     stages: [
       {
         name: 'Antes de decidir',
         rows: [
-          ['Demo del software', 'Para tu equipo'],
-          ['Propuesta a medida', 'Según tu servicio'],
+          ['Asesoramiento con un especialista', 'Orientación inicial'],
+          ['Relevamiento de su necesidad', 'Según su servicio'],
+          ['Propuesta a medida', 'Por escrito'],
+          ['Demostración si la solicita', 'Opcional'],
         ],
       },
       {
         name: 'Implementación',
         rows: [
+          ['Provisión de software y equipos', 'Licencias legítimas'],
           ['Instalación y configuración', 'Llave en mano'],
-          ['Capacitación del equipo', 'En tu idioma'],
+          ['Capacitación del equipo', 'En su idioma'],
         ],
       },
       {
         name: 'Después',
         rows: [
-          ['Soporte técnico local', 'En tu idioma'],
-          ['Seguimiento de la implementación', 'NecApp'],
+          ['Soporte técnico local', 'En su idioma'],
+          ['Visitas y respuesta a consultas', 'Cuando lo requiera'],
+          ['Seguimiento, ampliaciones y renovaciones', 'NecApp'],
         ],
       },
     ],
@@ -288,13 +292,13 @@ const es = {
         maker: 'NeuroEars',
         tagline: 'Evaluación vestibular con realidad virtual',
         class: 'Software médico Clase II',
-        lead: 'Anna es un software de videonistagmografía que funciona con un visor de realidad virtual y cámaras infrarrojas. Registra los movimientos de los ojos, marca los nistagmos y genera el informe. El profesional revisa y confirma.',
+        lead: 'Anna es un software de videonistagmografía que funciona con un visor de realidad virtual y cámaras infrarrojas. Registra los movimientos de los ojos, marca los nistagmos y genera el informe. La revisión y la confirmación quedan a cargo del profesional.',
         features: [
           'Registro de ambos ojos con visor de realidad virtual y cámaras infrarrojas, sin cuarto oscuro',
           'Pruebas basales, oculomotoras, posicionales y calórica',
           'Prueba de impulso cefálico (vHIT)',
           'Vertical y horizontal visual subjetiva',
-          'El algoritmo marca los nistagmos y el profesional los revisa, los edita y los confirma',
+          'El algoritmo marca los nistagmos y el profesional puede examinarlos, editarlos y confirmarlos',
           'Menús de pruebas personalizables para cada servicio',
           'Informe con comentarios, exportable a PDF, Excel o imagen',
         ],

@@ -168,13 +168,16 @@ const en: Dict = {
       {
         name: 'Before you decide',
         rows: [
-          ['Software demo', 'For your team'],
-          ['Tailored proposal', 'For your service'],
+          ['Advice from a specialist', 'Initial guidance'],
+          ['Assessment of your needs', 'For your service'],
+          ['Tailored proposal', 'In writing'],
+          ['Demonstration on request', 'Optional'],
         ],
       },
       {
         name: 'Implementation',
         rows: [
+          ['Software and equipment supply', 'Genuine licences'],
           ['Installation and setup', 'Turnkey'],
           ['Team training', 'In your language'],
         ],
@@ -183,7 +186,8 @@ const en: Dict = {
         name: 'Afterwards',
         rows: [
           ['Local technical support', 'In your language'],
-          ['Implementation follow-up', 'NecApp'],
+          ['Visits and answers to your questions', 'When you need it'],
+          ['Follow-up, expansions and renewals', 'NecApp'],
         ],
       },
     ],

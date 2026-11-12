@@ -22,7 +22,7 @@ const pages = d.product.pages;
 const wa = isPending(site.whatsapp) ? null : `https://wa.me/${site.whatsapp}`;
 const mail = isPending(site.email) ? null : site.email;
 const familyOf = (value: string) => (/Anna|Thera/.test(value) ? 'neuro' : 'vicon');
-const slugs: ProductSlug[] = ['anna', 'thera', 'nexus', 'polygon'];
+const slugs: ProductSlug[] = ['anna', 'captureu', 'thera', 'nexus'];
 const stackItems = slugs.map((s) => ({
   title: pages[s].name,
   tag: pages[s].tagline,
@@ -106,6 +106,17 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
                 <a href={productPath(lang, s)}>
                   <span class="pl-name">{pages[s].name}</span>
                   <span class="pl-tag">{pages[s].tagline}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="solution-links">
+          {
+            solutionIds.map((id) => (
+              <li>
+                <a class="link-arrow" href={solutionPath(lang, id)}>
+                  {d.solutions.pages[id].title}
                 </a>
               </li>
             ))
@@ -458,6 +469,13 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
   .pl-tag {
     font-size: var(--step-small);
     text-align: right;
+  }
+
+  .solution-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin-top: 24px;
   }
 
   .products .hint {
