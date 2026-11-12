@@ -1,17 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import LeadForm from '../components/LeadForm.astro';
-import Stage from '../components/react/Stage.jsx';
 import HeroTitle from '../components/react/HeroTitle.jsx';
 import AudienceTitle from '../components/react/AudienceTitle.jsx';
 import RevealText from '../components/react/RevealText.jsx';
 import ProductStack from '../components/react/ProductStack.jsx';
 import AnimatedContent from '../components/react/AnimatedContent.jsx';
-import { t, langs, homePath, productPath, type Lang } from '../i18n';
-import { stageText } from '../i18n/stage';
+import { t, langs, homePath, productPath, solutionPath, solutionIds, type Lang } from '../i18n';
 import { site, company, isPending, type ProductSlug } from '../config';
 import { clientes } from '../data/clientes';
-import { productPhoto, stack, logos, audiencePhoto } from '../data/media';
+import { stack, logos, audiencePhoto, linePhoto } from '../data/media';
 
 interface Props {
   lang: Lang;
@@ -37,74 +35,64 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
 ---
 
 <Base lang={lang} title={d.meta.title} description={d.meta.description} alternates={alternates}>
-  <div class="split">
-    <div class="column">
-      <section class="hero" data-signal-section="pulse" aria-labelledby="hero-title">
-        <HeroTitle client:load id="hero-title" prefix={d.hero.prefix} lines={d.hero.lines} />
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <HeroTitle client:load id="hero-title" prefix={d.hero.prefix} lines={d.hero.lines} />
+      <div class="hero-sub">
         <p class="lead">{d.hero.lead}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contacto">{d.hero.primary}</a>
           <a class="link-arrow" href="#soluciones">{d.hero.secondary}</a>
         </div>
-      </section>
+      </div>
+    </div>
 
-      <section class="proof" data-signal-section="pulse" aria-labelledby="proof-title">
-        <AnimatedContent client:load {...enter}>
-          <h2 id="proof-title">{d.proof.title}</h2>
-          <div class="brand-logos">
-            <img src={logos.vicon.src} alt="Vicon" width={logos.vicon.w} height={logos.vicon.h} />
-            <img src={logos.neuroears.src} alt="NeuroEars" width={logos.neuroears.w} height={logos.neuroears.h} />
-          </div>
-          <p class="proof-line">{d.proof.groups[2].items.join(' · ')}</p>
-          <p class="in-use">{d.proof.inUse}</p>
-        </AnimatedContent>
-      </section>
-
-      <section class="areas" id="soluciones" aria-labelledby="sol-title">
-        <h2 id="sol-title" class="section-title">{d.solutions.title}</h2>
+    <AnimatedContent client:load distance={32} duration={0.9} stagger={0}>
+      <div class="lines" id="soluciones">
         {
-          d.solutions.areas.map((area) => {
-            const prods = area.products as ProductSlug[];
+          solutionIds.map((id) => {
+            const line = d.home.lines[id];
+            const photo = linePhoto[id];
             return (
-              <article
-                class="area"
-                data-signal-section={pages[prods[0]].signal}
-                aria-labelledby={`area-${area.id}`}
-              >
-                <AnimatedContent client:load {...enter}>
-                  <h3 id={`area-${area.id}`}>{area.title}</h3>
-                  <p class="area-text">{area.text}</p>
-                  <div class="area-photos">
-                    {prods.map((slug) => (
-                      <a
-                        class:list={['area-photo', { contain: productPhoto[slug].w / productPhoto[slug].h > 1.4 }]}
-                        href={productPath(lang, slug)}
-                        data-show-signal={pages[slug].signal}
-                      >
-                        <img
-                          src={productPhoto[slug].src}
-                          alt={d.solutions.photos[slug]}
-                          width={productPhoto[slug].w}
-                          height={productPhoto[slug].h}
-                          loading="lazy"
-                        />
-                        <span class="area-photo-name">
-                          {pages[slug].name}
-                          <span>{pages[slug].tagline}</span>
-                        </span>
-                      </a>
+              <article class="line" data-line={id} aria-labelledby={`line-${id}`}>
+                <div class="line-photo" data-parallax>
+                  <img src={photo.src} alt={line.photoAlt} width={photo.w} height={photo.h} />
+                </div>
+                <div class="line-body">
+                  <h2 id={`line-${id}`} class="line-title">{line.title}</h2>
+                  <p class="line-sub">{line.subtitle}</p>
+                  <ul class="chips">
+                    {line.chips.map((c) => (
+                      <li>
+                        <a class="chip" href={c.to === 'solution' ? solutionPath(lang, id) : productPath(lang, c.to)}>
+                          {c.label}
+                        </a>
+                      </li>
                     ))}
-                  </div>
-                </AnimatedContent>
+                  </ul>
+                  <a class="link-arrow line-cta" href={solutionPath(lang, id)}>
+                    {line.cta}
+                  </a>
+                </div>
               </article>
             );
           })
         }
-      </section>
-    </div>
+      </div>
+    </AnimatedContent>
+  </section>
 
-    <Stage client:load initial="pulse" tabs={['pulse', 'gait', 'nystagmus', 'gaze']} text={stageText(lang)} />
-  </div>
+  <section class="proof" aria-labelledby="proof-title">
+    <AnimatedContent client:load {...enter}>
+      <h2 id="proof-title">{d.proof.title}</h2>
+      <div class="brand-logos">
+        <img src={logos.vicon.src} alt="Vicon" width={logos.vicon.w} height={logos.vicon.h} />
+        <img src={logos.neuroears.src} alt="NeuroEars" width={logos.neuroears.w} height={logos.neuroears.h} />
+      </div>
+      <p class="proof-line">{d.proof.line}</p>
+      <p class="in-use">{d.proof.inUse}</p>
+    </AnimatedContent>
+  </section>
 
   <section class="products" aria-labelledby="prod-title">
     <div class="products-copy">
@@ -253,28 +241,9 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
 </Base>
 
 <style>
-  .split {
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .column {
-    padding: 0 var(--margin) var(--gap-section);
-    min-width: 0;
-  }
-
-  .column > section {
-    max-width: 640px;
-  }
-
-  /* Hero */
+  /* Hero: texto arriba, dos bloques gemelos debajo */
   .hero {
-    min-height: calc(100svh - var(--header-h));
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 48px 0 96px;
+    padding: clamp(24px, 3.2vh, 40px) var(--margin) clamp(24px, 3vh, 40px);
   }
 
   .hero :global(.hero-title) {
@@ -293,23 +262,105 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
     color: var(--teal-ink);
   }
 
+  .hero-sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 48px;
+    margin-top: clamp(14px, 2.2vh, 24px);
+  }
+
   .lead {
-    margin-top: 36px;
-    font-size: var(--step-lead);
+    flex: 1 1 32ch;
+    max-width: 62ch;
+    font-size: var(--step-body);
     line-height: 1.5;
-    max-width: 34ch;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 20px 32px;
-    margin-top: 44px;
+    gap: 16px 32px;
   }
 
   .hero-actions .link-arrow {
     font-size: 1rem;
+  }
+
+  .lines {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: clamp(20px, 3.4vh, 36px);
+  }
+
+  .line {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    min-height: clamp(260px, 38vh, 340px);
+    background: var(--paper-2);
+  }
+
+  .line-photo {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy-deep);
+  }
+
+  .line-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .line-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: clamp(20px, 2vw, 28px);
+  }
+
+  .line-title {
+    font-size: var(--step-sub);
+    line-height: 1.12;
+  }
+
+  .line-sub {
+    font-size: var(--step-small);
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    display: inline-block;
+    padding: 7px 12px;
+    background: var(--paper);
+    color: var(--navy);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  }
+
+  .chip:hover {
+    background: var(--navy);
+    color: var(--on-navy);
+  }
+
+  .line-cta {
+    margin-top: auto;
   }
 
   .section-title {
@@ -318,7 +369,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
 
   /* Distribuidores */
   .proof {
-    padding-bottom: var(--gap-section);
+    padding: clamp(48px, 6vw, 96px) var(--margin) var(--gap-section);
   }
 
   .proof h2 {
@@ -330,12 +381,14 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
     flex-wrap: wrap;
     align-items: center;
     gap: 28px 56px;
-    margin: 36px 0 28px;
+    margin: 32px 0 24px;
   }
 
   .brand-logos img {
-    height: 44px;
-    width: auto;
+    width: 180px;
+    height: 48px;
+    object-fit: contain;
+    object-position: left;
   }
 
   .proof-line {
@@ -347,76 +400,6 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
     margin-top: 8px;
     font-style: italic;
     color: var(--ink-soft);
-  }
-
-  /* Áreas con fotos */
-  .areas {
-    display: grid;
-    gap: clamp(80px, 9vw, 140px);
-  }
-
-  .area h3 {
-    font-size: var(--step-sub);
-  }
-
-  .area-text {
-    margin-top: 20px;
-    max-width: 46ch;
-  }
-
-  .area-photos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 32px;
-  }
-
-  .area-photo {
-    display: grid;
-    gap: 14px;
-    text-decoration: none;
-    color: var(--navy);
-  }
-
-  .area-photo img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    background: #fbfcfd;
-    transition: transform 0.6s var(--ease-out);
-  }
-
-  .area-photo.contain img {
-    object-fit: contain;
-    background: var(--navy-deep);
-    padding: 12px;
-  }
-
-  .area-photo:hover img {
-    transform: scale(1.02);
-  }
-
-  .area-photo-name {
-    font-family: var(--font-display);
-    font-size: var(--step-lead);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
-
-  .area-photo-name span {
-    display: block;
-    margin-top: 4px;
-    font-size: var(--step-small);
-    font-weight: 400;
-    letter-spacing: 0;
-    color: var(--teal-ink);
-  }
-
-  .area-photo:hover .area-photo-name {
-    text-decoration: underline;
-    text-decoration-color: var(--teal);
-    text-underline-offset: 6px;
   }
 
   /* Productos: pila de tarjetas */
@@ -848,6 +831,15 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
       height: 480px;
     }
 
+    .line {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    .line-photo {
+      aspect-ratio: 16 / 9;
+    }
+
     .audience-photo {
       max-width: 520px;
     }
@@ -858,29 +850,8 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
   }
 
   @media (max-width: 899px) {
-    .split {
-      display: flex;
-      flex-direction: column-reverse;
-    }
-
-    .column {
-      position: relative;
-      z-index: 1;
-      background: var(--paper);
-      padding-top: 8px;
-    }
-
-    .hero {
-      min-height: 0;
-      padding: 40px 0 88px;
-    }
-
-    .lead {
-      margin-top: 24px;
-    }
-
-    .hero-actions {
-      margin-top: 32px;
+    .lines {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .audience :global(.audience-groups) {
@@ -902,18 +873,6 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
   }
 
   @media (max-width: 520px) {
-    .area-photos {
-      grid-template-columns: 1fr;
-    }
-
-    .area-photo img {
-      aspect-ratio: 4 / 3;
-    }
-
-    .area-photo.contain img {
-      aspect-ratio: auto;
-    }
-
     .products-stack {
       height: 340px;
     }

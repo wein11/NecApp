@@ -1,4 +1,5 @@
 import type { ProductSlug } from '../config';
+import type { SolutionId } from '../i18n';
 
 // Imágenes reales de los fabricantes (kit de distribuidor). Las fotos de Vicon
 // están pasadas a duotono con los colores de NecApp; los originales están en Necapp/.
@@ -48,3 +49,9 @@ export const logos = {
 };
 
 export const audiencePhoto = img('vicon11', 510, 510);
+
+// Foto de cada bloque gemelo del hero (una por línea de servicio).
+export const linePhoto: Record<SolutionId, Shot> = {
+  vestibular: img('anna', 849, 737),
+  motion: img('vicon6', 540, 540),
+};

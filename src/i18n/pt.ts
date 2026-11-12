@@ -3,9 +3,9 @@ import type { Dict } from './es';
 const pt: Dict = {
   langName: 'Português',
   meta: {
-    title: 'NecApp | Software médico de classe mundial na América Latina',
+    title: 'NecApp | Soluções tecnológicas para análise vestibular e de movimento',
     description:
-      'Distribuidores oficiais da Vicon e da NeuroEars na América Latina: avaliação vestibular, reabilitação e análise de movimento, com suporte no seu idioma.',
+      'Assessoria, software e equipamentos da Vicon e da NeuroEars, instalação, capacitação e suporte local para a análise vestibular e a análise de movimento.',
   },
   nav: {
     solutions: 'Soluções',
@@ -19,11 +19,11 @@ const pt: Dict = {
     language: 'Idioma',
   },
   hero: {
-    prefix: 'Software médico ',
-    lines: ['de classe mundial', 'para a vertigem', 'para reabilitar', 'para medir a marcha'],
-    title: 'Software médico de classe mundial',
-    lead: 'Implantado na América Latina. Levamos a hospitais, universidades e consultórios as ferramentas usadas pelos melhores centros do mundo, com instalação, treinamento e suporte no seu idioma.',
-    primary: 'Fale conosco',
+    prefix: 'Soluções tecnológicas ',
+    lines: ['sob medida para a sua instituição', 'para a análise vestibular', 'para a análise de movimento', 'com acompanhamento local'],
+    title: 'Soluções tecnológicas sob medida para a sua instituição',
+    lead: 'Oferecemos assessoria, fornecemos o software e os equipamentos de que você precisa, fazemos a instalação e capacitamos a sua equipe. Depois seguimos por perto, com suporte, visitas e respostas às suas dúvidas.',
+    primary: 'Fale com um especialista',
     secondary: 'Ver soluções',
   },
   stage: {
@@ -50,12 +50,33 @@ const pt: Dict = {
   },
   proof: {
     title: 'Distribuidores oficiais',
-    groups: [
-      { kind: 'Vicon', items: ['Nexus', 'Polygon'] },
-      { kind: 'NeuroEars', items: ['Anna', 'Thera'] },
-      { kind: 'Regularidade', items: ['Suporte local no seu idioma'] },
-    ],
+    line: 'Suporte local no seu idioma',
     inUse: 'Já em uso em hospitais de referência de Buenos Aires.',
+  },
+  home: {
+    lines: {
+      vestibular: {
+        title: 'Análise vestibular',
+        subtitle: 'Avaliação e reabilitação do paciente vestibular, com realidade virtual e rastreamento ocular.',
+        photoAlt: 'Profissional avaliando uma paciente com os óculos do Anna',
+        chips: [
+          { label: 'Anna', to: 'anna' },
+          { label: 'Thera', to: 'thera' },
+        ],
+        cta: 'Ver a solução',
+      },
+      motion: {
+        title: 'Análise de movimento e marcha',
+        subtitle: 'Sensores inerciais para medir em campo ou laboratórios com câmeras: o catálogo completo da Vicon.',
+        photoAlt: 'Atleta com marcadores de captura de movimento em posição de largada',
+        chips: [
+          { label: 'Capture.U + Blue Trident', to: 'captureu' },
+          { label: 'Nexus', to: 'nexus' },
+          { label: '+ todo o catálogo da Vicon', to: 'solution' },
+        ],
+        cta: 'Ver a solução',
+      },
+    },
   },
   solutions: {
     photos: {
@@ -66,21 +87,6 @@ const pt: Dict = {
       captureu: 'Análise de movimento com tablet',
       reports: 'Relatório de análise de marcha no Polygon',
     },
-    title: 'Soluções',
-    areas: [
-      {
-        id: 'equilibrio',
-        title: 'Equilíbrio e vertigem',
-        text: 'Um circuito completo para o paciente vestibular: Anna auxilia na avaliação e Thera acompanha a reabilitação, com óculos de realidade virtual e rastreamento ocular.',
-        products: ['anna', 'thera'],
-      },
-      {
-        id: 'movimento',
-        title: 'Análise de movimento',
-        text: 'O padrão Vicon para medir como o corpo se move, da captura no laboratório ao relatório clínico.',
-        products: ['nexus', 'polygon'],
-      },
-    ],
     more: (name) => `Conhecer ${name}`,
     quote: 'Pedir orçamento',
     consult: 'Consultar',

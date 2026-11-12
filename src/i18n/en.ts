@@ -3,9 +3,9 @@ import type { Dict } from './es';
 const en: Dict = {
   langName: 'English',
   meta: {
-    title: 'NecApp | World-class medical software for Latin America',
+    title: 'NecApp | Technology solutions for vestibular and motion analysis',
     description:
-      'Official Vicon and NeuroEars distributor in Latin America: vestibular assessment, rehabilitation and motion analysis, supported in your language.',
+      'Advice, Vicon and NeuroEars software and equipment, installation, training and local support for vestibular analysis and motion analysis.',
   },
   nav: {
     solutions: 'Solutions',
@@ -19,11 +19,11 @@ const en: Dict = {
     language: 'Language',
   },
   hero: {
-    prefix: 'Medical software ',
-    lines: ['at world-class level', 'for vertigo', 'for rehabilitation', 'for gait analysis'],
-    title: 'World-class medical software',
-    lead: 'Delivered across Latin America. We bring hospitals, universities and private practices the tools the leading centres use, installed, taught and supported in your language.',
-    primary: 'Contact us',
+    prefix: 'Technology solutions ',
+    lines: ['tailored to your institution', 'for vestibular analysis', 'for motion analysis', 'with local support'],
+    title: 'Technology solutions tailored to your institution',
+    lead: 'We advise you, supply the software and equipment you need, install it and train your team. After that we stay close, with support, visits and answers to your questions.',
+    primary: 'Talk to a specialist',
     secondary: 'See solutions',
   },
   stage: {
@@ -50,12 +50,33 @@ const en: Dict = {
   },
   proof: {
     title: 'Official distributor',
-    groups: [
-      { kind: 'Vicon', items: ['Nexus', 'Polygon'] },
-      { kind: 'NeuroEars', items: ['Anna', 'Thera'] },
-      { kind: 'Compliance', items: ['Local support in your language'] },
-    ],
+    line: 'Local support in your language',
     inUse: 'Already in use at leading hospitals in Buenos Aires.',
+  },
+  home: {
+    lines: {
+      vestibular: {
+        title: 'Vestibular analysis',
+        subtitle: 'Assessment and rehabilitation of the vestibular patient, with virtual reality and eye tracking.',
+        photoAlt: 'Clinician assessing a patient wearing the Anna headset',
+        chips: [
+          { label: 'Anna', to: 'anna' },
+          { label: 'Thera', to: 'thera' },
+        ],
+        cta: 'See the solution',
+      },
+      motion: {
+        title: 'Motion and gait analysis',
+        subtitle: 'Inertial sensors for measuring in the field or camera-based labs: the full Vicon catalogue.',
+        photoAlt: 'Athlete with motion capture markers in a starting position',
+        chips: [
+          { label: 'Capture.U + Blue Trident', to: 'captureu' },
+          { label: 'Nexus', to: 'nexus' },
+          { label: '+ the full Vicon catalogue', to: 'solution' },
+        ],
+        cta: 'See the solution',
+      },
+    },
   },
   solutions: {
     photos: {
@@ -66,21 +87,6 @@ const en: Dict = {
       captureu: 'Motion analysis with a tablet',
       reports: 'Gait analysis report in Polygon',
     },
-    title: 'Solutions',
-    areas: [
-      {
-        id: 'equilibrio',
-        title: 'Balance and vertigo',
-        text: 'A complete pathway for the vestibular patient: Anna supports the assessment and Thera guides rehabilitation, with a VR headset and eye tracking.',
-        products: ['anna', 'thera'],
-      },
-      {
-        id: 'movimiento',
-        title: 'Motion analysis',
-        text: 'The Vicon standard for measuring how the body moves, from capture in the lab to the clinical report.',
-        products: ['nexus', 'polygon'],
-      },
-    ],
     more: (name) => `Explore ${name}`,
     quote: 'Request a quote',
     consult: 'Inquire',

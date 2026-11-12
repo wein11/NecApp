@@ -1,9 +1,20 @@
+import type { ProductSlug } from '../config';
+import type { SolutionId } from './index';
+
+export interface LineBlock {
+  title: string;
+  subtitle: string;
+  photoAlt: string;
+  chips: { label: string; to: ProductSlug | 'solution' }[];
+  cta: string;
+}
+
 const es = {
   langName: 'Español',
   meta: {
-    title: 'NecApp | Software médico de clase mundial en Latinoamérica',
+    title: 'NecApp | Soluciones tecnológicas para análisis vestibular y de movimiento',
     description:
-      'Distribuidores oficiales de Vicon y NeuroEars en Latinoamérica: evaluación vestibular, rehabilitación y análisis de movimiento, con soporte en su idioma.',
+      'Asesoramiento, software y equipos de Vicon y NeuroEars, instalación, capacitación y soporte local para el análisis vestibular y el análisis de movimiento.',
   },
   nav: {
     solutions: 'Soluciones',
@@ -17,11 +28,11 @@ const es = {
     language: 'Idioma',
   },
   hero: {
-    prefix: 'Software médico ',
-    lines: ['de clase mundial', 'para el vértigo', 'para rehabilitar', 'para medir la marcha'],
-    title: 'Software médico de clase mundial',
-    lead: 'Implementado en Latinoamérica. Llevamos a hospitales, universidades y consultorios las herramientas que usan los mejores centros del mundo, con instalación, capacitación y soporte en su idioma.',
-    primary: 'Contáctenos',
+    prefix: 'Soluciones tecnológicas ',
+    lines: ['a la medida de su institución', 'para el análisis vestibular', 'para el análisis de movimiento', 'con acompañamiento local'],
+    title: 'Soluciones tecnológicas a la medida de su institución',
+    lead: 'Lo asesoramos, le proveemos el software y los equipos que necesita, los instalamos y capacitamos a su equipo. Después seguimos cerca, con soporte, visitas y respuesta a sus consultas.',
+    primary: 'Hablar con un especialista',
     secondary: 'Ver soluciones',
   },
   stage: {
@@ -55,12 +66,33 @@ const es = {
   },
   proof: {
     title: 'Distribuidores oficiales',
-    groups: [
-      { kind: 'Vicon', items: ['Nexus', 'Polygon'] },
-      { kind: 'NeuroEars', items: ['Anna', 'Thera'] },
-      { kind: 'En regla', items: ['Soporte local en su idioma'] },
-    ],
+    line: 'Soporte local en su idioma',
     inUse: 'Ya en uso en hospitales de referencia de Buenos Aires.',
+  },
+  home: {
+    lines: {
+      vestibular: {
+        title: 'Análisis vestibular',
+        subtitle: 'Evaluación y rehabilitación del paciente vestibular, con realidad virtual y seguimiento ocular.',
+        photoAlt: 'Profesional evaluando a una paciente con el visor de Anna',
+        chips: [
+          { label: 'Anna', to: 'anna' },
+          { label: 'Thera', to: 'thera' },
+        ],
+        cta: 'Ver la solución',
+      },
+      motion: {
+        title: 'Análisis de movimiento y marcha',
+        subtitle: 'Sensores inerciales para medir en el campo o laboratorios con cámaras: el catálogo completo de Vicon.',
+        photoAlt: 'Atleta con marcadores de captura de movimiento en posición de largada',
+        chips: [
+          { label: 'Capture.U + Blue Trident', to: 'captureu' },
+          { label: 'Nexus', to: 'nexus' },
+          { label: '+ todo el catálogo Vicon', to: 'solution' },
+        ],
+        cta: 'Ver la solución',
+      },
+    } as Record<SolutionId, LineBlock>,
   },
   solutions: {
     photos: {
@@ -71,21 +103,6 @@ const es = {
       captureu: 'Análisis de movimiento con tableta',
       reports: 'Informe de análisis de marcha en Polygon',
     },
-    title: 'Soluciones',
-    areas: [
-      {
-        id: 'equilibrio',
-        title: 'Equilibrio y vértigo',
-        text: 'Un circuito completo para el paciente vestibular: Anna asiste en la evaluación y Thera acompaña la rehabilitación, con visor de realidad virtual y seguimiento ocular.',
-        products: ['anna', 'thera'],
-      },
-      {
-        id: 'movimiento',
-        title: 'Análisis de movimiento',
-        text: 'El estándar de Vicon para medir cómo se mueve el cuerpo, desde la captura en el laboratorio hasta el informe clínico.',
-        products: ['nexus', 'polygon'],
-      },
-    ],
     more: (name: string) => `Conocer ${name}`,
     quote: 'Pedir cotización',
     consult: 'Consultar',
