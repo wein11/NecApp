@@ -4,15 +4,15 @@ Documenta el mundo visual construido para la landing (ver `docs/surfaces/landing
 
 ## Idea
 
-El pulso que vive dentro de la "A" del logo es la señal del sitio. Media pantalla es un monitor azul marino fijo donde un único trazo turquesa se transforma en lo que mide cada producto: pulso (marca), flexión de rodilla en el ciclo de marcha (Vicon Nexus y Polygon), nistagmo (Anna) y cabeza y mirada en ejercicio VOR x1 (Thera). Todas las señales son ilustrativas y lo dicen en pantalla.
+Un sitio de distribuidor: dos líneas de servicio (análisis vestibular, análisis de movimiento y marcha) presentadas en paridad, con foto real, y un camino claro hacia hablar con un especialista. El pulso de la "A" del logo sigue siendo la marca, pero ya no hay monitor ni señal animada: el protagonismo es de las fotos y de los textos.
 
 ## Color
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--navy` | `#032A5F` | Tinta principal, monitor, secciones oscuras, botones secundarios activos |
-| `--navy-deep` | `#021E45` | Texto sobre turquesa, fondos de interfaz dentro del monitor |
-| `--navy-2` | `#0B3A75` | Escalón de tono dentro del monitor (fase de balanceo) |
+| `--navy` | `#032A5F` | Tinta principal, secciones oscuras, botones secundarios activos |
+| `--navy-deep` | `#021E45` | Texto sobre turquesa, fondo de las fotos mientras cargan |
+| `--navy-2` | `#0B3A75` | Escalón de tono sobre azul marino |
 | `--teal` | `#039E8A` | Acción principal, bandas normativas, selección |
 | `--teal-ink` | `#00705F` | Links y textos turquesa sobre papel (contraste AA) |
 | `--teal-light` | `#4CC9B4` | Trazos y textos turquesa sobre azul marino |
@@ -32,9 +32,9 @@ Reglas: un fondo, una tinta, un acento. El turquesa de marca nunca lleva texto b
 
 ## Composición
 
-- Pantalla dividida: columna de lectura (1.08fr) y monitor fijo (1fr), `position: sticky` bajo el encabezado.
-- En el teléfono el monitor queda arriba (56svh) y la columna se desliza por encima.
-- Secciones que rompen la división a todo el ancho: Cómo trabajamos (talón impreso sobre azul), Nosotros (carta centrada), Contacto (formulario sobre `--paper-2`), pie con el logo a todo el ancho.
+- Primera pantalla a todo el ancho: encabezado, titular y dos bloques gemelos lado a lado (uno por línea de servicio: foto, título, una frase, enlaces a los productos y "Ver la solución"). En el teléfono los bloques se apilan.
+- Después: logos de fabricantes ("Distribuidores oficiales"), pila de productos, "Para quién" con foto sincronizada con la palabra rotativa, "Cómo trabajamos" (talón impreso sobre azul), Nosotros, Contacto (formulario sobre `--paper-2`) y pie con el logo a todo el ancho.
+- Páginas de solución (`/soluciones/vestibular/`, `/soluciones/movimiento/`) con el catálogo de cada línea y "Consultar" que preselecciona el producto en el formulario.
 - Márgenes `clamp(16px, 4vw, 56px)`, separación entre secciones `clamp(96px, 12vw, 200px)`.
 - Esquinas rectas en todo. Sin sombras en reposo, sin degradados, sin líneas divisorias: los planos se separan por tono.
 
@@ -42,22 +42,25 @@ Reglas: un fondo, una tinta, un acento. El turquesa de marca nunca lleva texto b
 
 - **Botón**: rectángulo plano, 56px de alto. Primario turquesa con texto `--navy-deep`; al pasar el mouse pasa a azul marino.
 - **Celdas de acción**: pares de rectángulos de 72px (tinta y tono) bajo cada producto.
-- **Pestañas**: bloques planos; la activa en azul marino (o turquesa dentro del monitor).
+- **Pestañas**: bloques planos; la activa en azul marino.
 - **Fotos y capturas reales** del kit de los fabricantes (`public/img/`, originales en `Necapp/`). Las fotos de Vicon van en duotono azul marino a turquesa claro para unificarlas con la marca; las capturas de software y los renders de producto se muestran sin tocar.
-- **Componentes React Bits** (`src/components/react/`): TextType en el título del hero, CardSwap en "Nuestros productos", RotatingText en "Para quién", ScrollReveal en el primer párrafo de "Quiénes somos" y AnimatedContent para la entrada de los bloques.
+- **Componentes React Bits** (`src/components/react/`): TextType en el título del hero, CardSwap en "Nuestros productos", RotatingText en "Para quién" (cambia la foto activa), ScrollReveal en el primer párrafo de "Quiénes somos" y AnimatedContent para la entrada de los bloques.
 - **Formularios**: campos sin borde sobre `#FBFCFD`, foco con borde turquesa de 2px, errores en texto bajo el campo.
 
 ## Movimiento
 
-- Firma: el trazo del monitor se dibuja (`stroke-dashoffset`, 1.4s, power3.out) cada vez que cambia la señal; el pulso corre en bucle continuo.
-- Título del hero: la segunda línea se escribe sola (TextType) y rota entre "de clase mundial", "para el vértigo", "para rehabilitar" y "para medir la marcha".
+- Scroll suave con Lenis (`src/scripts/scroll.ts`), con `scroll-padding-top` y offset de anclas de 100px (el encabezado mide 84px).
+- Efectos ligados al scroll (GSAP ScrollTrigger): parallax de las fotos de los dos bloques de línea (`data-parallax`, `yPercent` de -6 a 6; la imagen está agrandada 7% arriba y abajo en CSS, ver el comentario en `Home.astro`) y barra de "Cómo trabajamos" que se dibuja (`data-process-line`).
+- Título del hero: la segunda línea se escribe sola (TextType) y rota entre las líneas de servicio.
 - Entradas de bloques: AnimatedContent, 32px hacia arriba, 0.9s, escalonado 80ms, una sola vez.
 - Productos: pila de tarjetas que se intercambian solas o arrastrándolas (CardSwap).
-- "Para quién": la palabra rota sobre un bloque turquesa (RotatingText).
-- Todo usa `transform`, `opacity` o `clip-path`. Con "reducir movimiento" no hay desplazamientos y el monitor muestra la señal completa y quieta.
+- "Para quién": la palabra rota sobre un bloque turquesa (RotatingText) y la foto cambia en sincronía (`src/scripts/audience.ts`).
+- Todo usa `transform`, `opacity` o `clip-path`. Con "reducir movimiento" no hay Lenis ni desplazamientos. Sin JavaScript todo el contenido es legible.
 
 ## Contenido y tono
 
-- Español neutro con tuteo, inglés y portugués adaptados (no traducidos literal).
+- Español neutro tratando de **usted** ("Contáctenos", "su institución"), inglés y portugués adaptados (no traducidos literal). El tuteo está prohibido (lo vigila la regla R13 de `scripts/check-site.mjs`).
 - Los productos de NeuroEars "asisten" al profesional; nunca "diagnostican" ni "curan".
+- No hay "demo" como llamada a la acción: el CTA es "Hablar con un especialista" / "Contáctenos". "Demostración, si la solicita" aparece solo como último paso de "Cómo trabajamos" (regla R03).
+- El registro regulatorio (`regulatory` en `src/config.ts`) lo declara solo la ficha de Anna; ningún otro texto lo menciona (regla R05).
 - Nunca usar el carácter de raya larga en ningún texto.

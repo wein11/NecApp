@@ -334,6 +334,9 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
     background: var(--navy-deep);
   }
 
+  /* Oversize acoplado a scroll.ts: la imagen sobresale 7% arriba y abajo (alto 114%)
+     y el parallax mueve yPercent de -6 a 6. Cubre el marco solo si |yPercent| <= 6.14;
+     si se cambia uno, cambiar el otro. */
   .line-photo img {
     position: absolute;
     inset: -7% 0;
