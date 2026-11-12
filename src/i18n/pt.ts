@@ -26,28 +26,6 @@ const pt: Dict = {
     primary: 'Fale com um especialista',
     secondary: 'Ver soluções',
   },
-  stage: {
-    label: 'Monitor de sinais',
-    caption: 'Ilustração com dados de exemplo',
-    hint: 'Deslize sobre a curva para ler os valores',
-    signals: { pulse: 'Pulso', gait: 'Marcha', nystagmus: 'Nistagmo', gaze: 'Fixação', report: 'Relatório' },
-    readout: {
-      pulse: (bpm) => `${bpm} batimentos por minuto`,
-      gait: (pct, deg, phase) => `Joelho ${deg}° · ${pct}% do ciclo · ${phase}`,
-      stance: 'Apoio',
-      swing: 'Balanço',
-      nystagmus: (t, v) => `${t} s · fase lenta ${v} °/s`,
-      gaze: (t, err) => `${t} s · erro de fixação ${err}°`,
-      report: (pct, l, r) => `${pct}% do ciclo · esquerdo ${l}° · direito ${r}°`,
-    },
-    axis: {
-      gait: 'Flexão do joelho no ciclo da marcha',
-      nystagmus: 'Posição horizontal do olho',
-      gaze: 'Cabeça e olhar no exercício VOR x1',
-      pulse: 'Health solution · Software & application',
-      report: 'Joelho esquerdo e direito frente à faixa normal',
-    },
-  },
   proof: {
     title: 'Distribuidores oficiais',
     line: 'Suporte local no seu idioma',

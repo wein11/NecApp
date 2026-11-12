@@ -26,28 +26,6 @@ const en: Dict = {
     primary: 'Talk to a specialist',
     secondary: 'See solutions',
   },
-  stage: {
-    label: 'Signal monitor',
-    caption: 'Illustration with sample data',
-    hint: 'Slide along the curve to read the values',
-    signals: { pulse: 'Pulse', gait: 'Gait', nystagmus: 'Nystagmus', gaze: 'Fixation', report: 'Report' },
-    readout: {
-      pulse: (bpm) => `${bpm} beats per minute`,
-      gait: (pct, deg, phase) => `Knee ${deg}° · ${pct}% of cycle · ${phase}`,
-      stance: 'Stance',
-      swing: 'Swing',
-      nystagmus: (t, v) => `${t} s · slow phase ${v} °/s`,
-      gaze: (t, err) => `${t} s · fixation error ${err}°`,
-      report: (pct, l, r) => `${pct}% of cycle · left ${l}° · right ${r}°`,
-    },
-    axis: {
-      gait: 'Knee flexion across the gait cycle',
-      nystagmus: 'Horizontal eye position',
-      gaze: 'Head and gaze during VOR x1 exercise',
-      pulse: 'Health solution · Software & application',
-      report: 'Left and right knee against the normal band',
-    },
-  },
   proof: {
     title: 'Official distributor',
     line: 'Local support in your language',

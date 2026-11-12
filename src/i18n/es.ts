@@ -35,35 +35,6 @@ const es = {
     primary: 'Hablar con un especialista',
     secondary: 'Ver soluciones',
   },
-  stage: {
-    label: 'Monitor de señales',
-    caption: 'Ilustración con datos de ejemplo',
-    hint: 'Desliza sobre la curva para leer los valores',
-    signals: {
-      pulse: 'Pulso',
-      gait: 'Marcha',
-      nystagmus: 'Nistagmo',
-      gaze: 'Fijación',
-      report: 'Informe',
-    },
-    readout: {
-      pulse: (bpm: number) => `${bpm} latidos por minuto`,
-      gait: (pct: number, deg: number, phase: string) =>
-        `Rodilla ${deg}° · ${pct}% del ciclo · ${phase}`,
-      stance: 'Apoyo',
-      swing: 'Balanceo',
-      nystagmus: (t: string, v: number) => `${t} s · fase lenta ${v} °/s`,
-      gaze: (t: string, err: string) => `${t} s · error de fijación ${err}°`,
-      report: (pct: number, l: number, r: number) => `${pct}% del ciclo · izquierda ${l}° · derecha ${r}°`,
-    },
-    axis: {
-      gait: 'Flexión de rodilla en el ciclo de marcha',
-      nystagmus: 'Posición horizontal del ojo',
-      gaze: 'Cabeza y mirada en ejercicio VOR x1',
-      pulse: 'Health solution · Software & application',
-      report: 'Rodilla izquierda y derecha frente a la banda normal',
-    },
-  },
   proof: {
     title: 'Distribuidores oficiales',
     line: 'Soporte local en su idioma',
