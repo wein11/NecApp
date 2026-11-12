@@ -63,7 +63,7 @@ const es = {
         ],
         cta: 'Ver la solución',
       },
-    } as Record<SolutionId, LineBlock>,
+    } satisfies Record<SolutionId, LineBlock>,
   },
   solutions: {
     photos: {
@@ -156,7 +156,7 @@ const es = {
         name: 'Antes de decidir',
         rows: [
           ['Asesoramiento con un especialista', 'Orientación inicial'],
-          ['Relevamiento de su necesidad', 'Según su servicio'],
+          ['Relevamiento de su necesidad', 'Según el servicio'],
           ['Propuesta a medida', 'Por escrito'],
           ['Demostración, si la solicita', 'Opcional'],
         ],
