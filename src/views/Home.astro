@@ -179,6 +179,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
     </div>
     <AnimatedContent client:load distance={48} duration={1} ease="power3.out" className="slip-wrap">
       <div class="slip">
+        <span class="slip-line" data-process-line aria-hidden="true" />
         {
           d.process.stages.map((s) => (
             <div class="slip-group">
@@ -691,6 +692,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
   }
 
   .slip {
+    position: relative;
     background: var(--paper);
     color: var(--navy);
     padding: 40px 36px 64px;
@@ -701,6 +703,16 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
       35% 100%, 30% calc(100% - 14px), 25% 100%, 20% calc(100% - 14px), 15% 100%, 10% calc(100% - 14px),
       5% 100%, 0 calc(100% - 14px)
     );
+  }
+
+  .slip-line {
+    position: absolute;
+    left: 16px;
+    top: 40px;
+    bottom: 64px;
+    width: 3px;
+    background: var(--teal-ink);
+    transform-origin: top;
   }
 
   .slip-group + .slip-group {

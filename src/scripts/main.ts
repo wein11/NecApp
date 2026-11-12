@@ -2,11 +2,13 @@ import { initForms } from './forms';
 import { initConsent } from './consent';
 import { initConsult } from './consult';
 import { initAudience } from './audience';
+import { initScroll } from './scroll';
 
 initForms();
 initConsent();
 initConsult();
 initAudience();
+initScroll();
 
 // Menú del teléfono
 const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
