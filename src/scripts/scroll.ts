@@ -13,15 +13,22 @@ export function initScroll(): void {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // entrance motion for solution pages; content stays visible if this block never runs
+    // entrance motion for solution pages; content stays visible if this block never runs.
+    // It replays: leaving the viewport (either way) resets the element, re-entering plays it again.
     const enter = gsap.utils.toArray<HTMLElement>('[data-enter] > *');
     if (enter.length) {
       gsap.set(enter, { opacity: 0, y: 32 });
+      const show = (els: Element[]) =>
+        gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08, overwrite: true });
+      const hide = (els: Element[]) =>
+        gsap.to(els, { opacity: 0, y: 32, duration: 0.5, ease: 'power2.in', overwrite: true });
       ScrollTrigger.batch(enter, {
-        once: true,
         start: 'top 85%',
-        onEnter: (els) =>
-          gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08 }),
+        end: 'bottom 10%',
+        onEnter: show,
+        onEnterBack: show,
+        onLeave: hide,
+        onLeaveBack: hide,
       });
     }
 

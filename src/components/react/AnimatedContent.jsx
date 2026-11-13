@@ -37,7 +37,7 @@ const AnimatedContent = ({
   stagger = 0,
   staggerFrom = 'start',
   trigger = 'scroll',
-  once = true,
+  once = false,
   scrub = false,
   disappearAfter = 0,
   disappearDuration = 0.5,
@@ -114,7 +114,7 @@ const AnimatedContent = ({
       if (stagger > 0) to.stagger = { each: stagger, from: staggerFrom };
 
       const settle = () => {
-        if (scrub) return;
+        if (scrub || !once) return;
         gsap.set(targets, { clearProps: mask ? 'filter,transform,maskImage,webkitMaskImage' : 'filter,transform' });
       };
 
@@ -164,18 +164,22 @@ const AnimatedContent = ({
         return;
       }
 
+      // Sin `once`, la entrada se repite siempre: al salir de la pantalla (por arriba o
+      // por abajo) vuelve al estado inicial y al volver a entrar se reproduce otra vez.
+      const exit = () => {
+        if (mask) gsap.set(targets, { maskImage: mask, webkitMaskImage: mask });
+        tl.reverse();
+      };
       ScrollTrigger.create({
         trigger: el,
         scroller,
         start,
+        end: 'bottom 10%',
         once,
         onEnter: () => tl.play(),
-        onLeaveBack: once
-          ? undefined
-          : () => {
-              if (mask) gsap.set(targets, { maskImage: mask, webkitMaskImage: mask });
-              tl.reverse();
-            }
+        onEnterBack: once ? undefined : () => tl.play(),
+        onLeave: once ? undefined : exit,
+        onLeaveBack: once ? undefined : exit
       });
     }, el);
 
