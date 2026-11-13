@@ -9,7 +9,7 @@ import AnimatedContent from '../components/react/AnimatedContent.jsx';
 import { t, langs, homePath, productPath, solutionPath, solutionIds, type Lang } from '../i18n';
 import { site, company, isPending, type ProductSlug, type CatalogId } from '../config';
 import { clientes } from '../data/clientes';
-import { stack, logos, audiencePhotos, linePhoto } from '../data/media';
+import { stack, logos, audiencePhotos, linePhoto, heroShots, catalogPhoto } from '../data/media';
 
 interface Props {
   lang: Lang;
@@ -22,21 +22,34 @@ const pages = d.product.pages;
 const wa = isPending(site.whatsapp) ? null : `https://wa.me/${site.whatsapp}`;
 const mail = isPending(site.email) ? null : site.email;
 const familyOf = (value: string) => (/Anna|Thera/.test(value) ? 'neuro' : 'vicon');
-const slugs: ProductSlug[] = ['anna', 'captureu', 'thera', 'nexus'];
-const stackItems = slugs.map((s) => ({
+const heroAlts = [d.audience.photoAlts[1], d.home.lines.vestibular.photoAlt, pages.polygon.gallery[2], d.solutions.photos.thera];
+const slugs: ProductSlug[] = ['anna', 'thera', 'captureu', 'nexus'];
+// Pila de productos: los 4 principales y después todo el catálogo de Vicon.
+// Fichas: enlazan a su página. Catálogo: va al formulario con el producto preseleccionado.
+type StackItem = { title: string; tag: string; href: string; consult?: string; image?: string; alt?: string; text?: string; action?: string };
+const fiche = (s: ProductSlug, image?: string, alt?: string): StackItem => ({
   title: pages[s].name,
   tag: pages[s].tagline,
-  image: stack[s].src,
-  alt: d.solutions.photos[s],
   href: productPath(lang, s),
-}));
-// Catálogo completo de Vicon: las fichas enlazan a su página, el resto se consulta (mismo patrón que Solution.astro).
-const catalogItems: ({ name: string; tag?: string; to?: ProductSlug } | { name: string; tag?: string; consult: true })[] = [
-  ...(['captureu', 'nexus'] as ProductSlug[]).map((s) => ({ name: pages[s].name, to: s })),
-  ...(['markerless', 'shogun', 'tracker'] as CatalogId[]).map((k) => ({ name: d.catalog[k].name, consult: true as const })),
-  { name: d.catalog.cameras.name, tag: d.products.cameraFamilies, consult: true as const },
-  ...(['sync', 'sdk'] as CatalogId[]).map((k) => ({ name: d.catalog[k].name, consult: true as const })),
-  ...(['reports', 'polygon'] as ProductSlug[]).map((s) => ({ name: pages[s].name, to: s })),
+  ...(image ? { image, alt } : { text: pages[s].lead }),
+});
+const consultItem = (k: CatalogId, tag: string, alt?: string): StackItem => ({
+  title: d.catalog[k].name,
+  tag,
+  href: '#contacto',
+  consult: d.catalog[k].name,
+  ...(catalogPhoto[k] && alt ? { image: catalogPhoto[k].src, alt } : { text: d.catalog[k].text, action: d.solutions.consult }),
+});
+const stackItems: StackItem[] = [
+  ...slugs.map((s) => fiche(s, stack[s].src, d.solutions.photos[s])),
+  consultItem('markerless', 'Vicon'),
+  consultItem('shogun', 'Vicon'),
+  consultItem('tracker', 'Vicon'),
+  consultItem('cameras', d.products.cameraFamilies, pages.nexus.gallery[3]),
+  consultItem('sync', 'Vicon', pages.polygon.gallery[1]),
+  consultItem('sdk', 'Vicon'),
+  fiche('reports'),
+  fiche('polygon', stack.polygon.src, d.solutions.photos.polygon),
 ];
 // Entrada suave y corta para el contenido (reemplaza las anteriores).
 const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, threshold: 0.15 };
@@ -46,47 +59,70 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-text">
       <HeroTitle client:load id="hero-title" prefix={d.hero.prefix} lines={d.hero.lines} />
-      <div class="hero-sub">
-        <p class="lead">{d.hero.lead}</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#contacto">{d.hero.primary}</a>
-          <a class="link-arrow" href="#soluciones">{d.hero.secondary}</a>
-        </div>
-      </div>
+      <p class="lead">{d.hero.lead}</p>
+      <a class="btn btn-primary hero-cta" href="#contacto">{d.hero.primary}</a>
     </div>
-
-    <AnimatedContent client:load distance={32} duration={0.9} stagger={0}>
-      <div class="lines" id="soluciones">
+    <figure class="hero-visual">
+      {
+        heroShots.map(({ shot, world }, i) => (
+          <img
+            src={shot.src}
+            alt={heroAlts[i]}
+            width={shot.w}
+            height={shot.h}
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : undefined}
+            data-hero-shot
+            data-world={world}
+            data-index={i}
+            data-active={i === 0 ? 'true' : 'false'}
+            aria-hidden={i === 0 ? undefined : 'true'}
+          />
+        ))
+      }
+      <figcaption class="hero-caption">
         {
-          solutionIds.map((id) => {
-            const line = d.home.lines[id];
-            const photo = linePhoto[id];
-            return (
-              <article class="line" data-line={id} aria-labelledby={`line-${id}`}>
-                <div class="line-photo" data-parallax>
-                  <img src={photo.src} alt={line.photoAlt} width={photo.w} height={photo.h} />
-                </div>
-                <div class="line-body">
-                  <h2 id={`line-${id}`} class="line-title">{line.title}</h2>
-                  <p class="line-sub">{line.subtitle}</p>
-                  <ul class="chips">
-                    {line.chips.map((c) => (
-                      <li>
-                        <a class:list={['chip', c.to === 'solution' && 'chip-all']} href={c.to === 'solution' ? solutionPath(lang, id) : productPath(lang, c.to)}>
-                          {c.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <a class="link-arrow line-cta" href={solutionPath(lang, id)}>
-                    {line.cta}
-                  </a>
-                </div>
-              </article>
-            );
-          })
+          heroShots.map(({ world }, i) => (
+            <span data-hero-shot data-index={i} data-active={i === 0 ? 'true' : 'false'} aria-hidden={i === 0 ? undefined : 'true'}>
+              {d.home.lines[world].title}
+            </span>
+          ))
         }
-      </div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="solutions" id="soluciones" aria-label={d.nav.solutions}>
+    <AnimatedContent client:load {...enter} className="lines">
+      {
+        solutionIds.map((id) => {
+          const line = d.home.lines[id];
+          const photo = linePhoto[id];
+          return (
+            <article class="line" data-line={id} aria-labelledby={`line-${id}`}>
+              <div class="line-photo" data-parallax>
+                <img src={photo.src} alt={line.photoAlt} width={photo.w} height={photo.h} loading="lazy" />
+              </div>
+              <div class="line-body">
+                <h2 id={`line-${id}`} class="line-title">{line.title}</h2>
+                <p class="line-sub">{line.subtitle}</p>
+                <ul class="chips">
+                  {line.chips.map((c) => (
+                    <li>
+                      <a class:list={['chip', c.to === 'solution' && 'chip-all']} href={c.to === 'solution' ? solutionPath(lang, id) : productPath(lang, c.to)}>
+                        {c.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a class="link-arrow line-cta" href={solutionPath(lang, id)}>
+                  {line.cta}
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
     </AnimatedContent>
   </section>
 
@@ -118,6 +154,12 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
               </li>
             ))
           }
+          <li>
+            <a class="pl-all" href={solutionPath(lang, 'motion')}>
+              <span class="pl-name">{d.home.lines.motion.chips[2].label}</span>
+              <span class="pl-tag">{d.products.catalogNames}</span>
+            </a>
+          </li>
         </ul>
         <ul class="solution-links">
           {
@@ -133,31 +175,9 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
         <p class="hint">{d.products.hint}</p>
       </AnimatedContent>
     </div>
-    <div class="products-stack" data-ui>
+    <AnimatedContent client:load distance={48} duration={1} ease="power3.out" className="products-stack" data-ui>
       <ProductStack client:visible items={stackItems} label={d.products.stackLabel} />
-    </div>
-    <div class="catalog">
-      <h3 id="cat-title">{d.products.catalogTitle}</h3>
-      <p class="catalog-lead">{d.products.catalogLead}</p>
-      <ul class="catalog-list" aria-labelledby="cat-title">
-        {
-          catalogItems.map((it) => (
-            <li>
-              {'to' in it && it.to ? (
-                <a href={productPath(lang, it.to)}>
-                  <span class="cl-name">{it.name}</span>
-                </a>
-              ) : (
-                <a href="#contacto" data-consult={it.name}>
-                  <span class="cl-name">{it.name}</span>
-                  {it.tag && <span class="cl-tag">{it.tag}</span>}
-                </a>
-              )}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    </AnimatedContent>
   </section>
 
   <section class="audience" id="para-quien" aria-labelledby="aud-title">
@@ -297,17 +317,50 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
 </Base>
 
 <style>
-  /* Hero: texto arriba, dos bloques gemelos debajo */
+  /* Hero dividido: texto a la izquierda, foto grande a la derecha que alterna
+     vestibular y movimiento al ritmo del título. Ocupa la pantalla menos el encabezado. */
   .hero {
-    padding: clamp(24px, 3.2vh, 40px) var(--margin) clamp(24px, 3vh, 40px);
+    --hero-pad: clamp(24px, 4vh, 48px);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: clamp(32px, 4vw, 72px);
+    min-height: calc(100svh - var(--header-h));
+    padding: var(--hero-pad) var(--margin);
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(20px, 3.2vh, 32px);
+  }
+
+  /* Las copias invisibles de cada línea comparten celda con el h1 y fijan el alto. */
+  .hero :global(.hero-title-wrap) {
+    display: grid;
+    width: 100%;
+  }
+
+  .hero :global(.hero-title-wrap > *) {
+    grid-area: 1 / 1;
   }
 
   .hero :global(.hero-title) {
-    font-size: var(--step-display);
-    line-height: 1.04;
-    letter-spacing: -0.035em;
-    min-height: 2.1em;
     display: block;
+    font-size: var(--step-display);
+    line-height: 1.02;
+    letter-spacing: var(--track-display);
+  }
+
+  /* Mismo tipo que el h1 (las copias son span, no heredan el estilo de h1). */
+  .hero :global(.hero-title-ghost) {
+    font-family: var(--font-display);
+    font-weight: 600;
+    white-space: pre-wrap;
+    text-wrap: balance;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .hero :global(.text-type__prefix) {
@@ -315,54 +368,106 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
     white-space: normal;
   }
 
-  @media (max-width: 599px) {
-    .hero :global(.hero-title) {
-      min-height: 3.15em;
-    }
-  }
-
   .hero :global(.text-type__content > span:not(.text-type__prefix)) {
     color: var(--teal-ink);
   }
 
-  .hero-sub {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px 48px;
-    margin-top: clamp(14px, 2.2vh, 24px);
-  }
-
   .lead {
-    flex: 1 1 32ch;
-    max-width: 62ch;
-    font-size: var(--step-body);
+    max-width: 46ch;
+    font-size: var(--step-lead);
     line-height: 1.5;
+    color: var(--ink-soft);
   }
 
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px 32px;
+  .hero-visual {
+    position: relative;
+    margin: 0;
+    height: min(calc(100svh - var(--header-h) - var(--hero-pad) * 2), 760px);
+    min-height: 420px;
+    overflow: hidden;
+    background: var(--navy-deep);
   }
 
-  .hero-actions .link-arrow {
-    font-size: 1rem;
+  .hero-visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+      opacity 0.9s var(--ease-out),
+      transform 1.8s var(--ease-out);
   }
 
-  .lines {
+  .hero-visual img[data-active='true'] {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .hero-caption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: grid;
+    padding: 14px 20px;
+    background: var(--paper);
+    color: var(--navy);
+    font-family: var(--font-display);
+    font-size: var(--step-small);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+
+  .hero-caption span {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out);
+  }
+
+  .hero-caption span[data-active='true'] {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-visual img,
+    .hero-caption span {
+      transform: none;
+      transition: none;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      min-height: 0;
+      gap: 32px;
+    }
+
+    .hero-visual {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  /* Líneas de servicio: dos bloques gemelos debajo del hero */
+  .solutions {
+    padding: clamp(48px, 6vw, 96px) var(--margin) 0;
+  }
+
+  .solutions :global(.lines) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
-    margin-top: clamp(20px, 3.4vh, 36px);
   }
 
   .line {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    min-height: clamp(260px, 38vh, 340px);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    min-height: clamp(300px, 40vh, 400px);
     background: var(--paper-2);
   }
 
@@ -521,10 +626,21 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
     color: var(--on-navy);
   }
 
+  /* "Todo el catálogo Vicon": fila secundaria, con contorno como el chip paraguas. */
+  .product-list .pl-all {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--navy);
+  }
+
+  .product-list .pl-all:hover {
+    background: var(--navy);
+  }
+
   .pl-name {
     font-family: var(--font-display);
     font-size: var(--step-lead);
     font-weight: 600;
+    line-height: 1.2;
   }
 
   .pl-tag {
@@ -544,59 +660,13 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
     color: var(--ink-soft);
   }
 
-  .catalog {
-    grid-column: 1 / -1;
-  }
-
-  .catalog h3 {
-    font-size: var(--step-sub);
-  }
-
-  .catalog-lead {
-    margin-top: 8px;
-    max-width: 60ch;
-  }
-
-  .catalog-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-    gap: 4px;
-    margin-top: 20px;
-  }
-
-  .catalog-list a {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    height: 100%;
-    padding: 14px 18px;
-    background: var(--paper);
-    color: var(--navy);
-    text-decoration: none;
-    transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
-  }
-
-  .catalog-list a:hover {
-    background: var(--navy);
-    color: var(--on-navy);
-  }
-
-  .cl-name {
-    font-family: var(--font-display);
-    font-weight: 600;
-  }
-
-  .cl-tag {
-    font-size: var(--step-small);
-  }
-
-  .products-stack {
+  .products :global(.products-stack) {
     grid-column: 7 / -1;
     height: 560px;
     align-self: center;
   }
 
-  .products-stack :global(.stack-card) {
+  .products :global(.products-stack .stack-card) {
     display: grid;
     grid-template-rows: auto 1fr;
     height: 100%;
@@ -604,7 +674,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
     text-decoration: none;
   }
 
-  .products-stack :global(.stack-head) {
+  .products :global(.products-stack .stack-head) {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -613,27 +683,58 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
     font-family: var(--font-display);
   }
 
-  .products-stack :global(.stack-title) {
+  .products :global(.products-stack .stack-title) {
     font-size: 1.25rem;
     font-weight: 600;
   }
 
-  .products-stack :global(.stack-tag) {
+  .products :global(.products-stack .stack-tag) {
     font-size: 0.875rem;
     color: var(--on-navy-soft);
     text-align: right;
   }
 
-  .products-stack :global(.stack-media) {
+  .products :global(.products-stack .stack-media) {
     display: block;
     min-height: 0;
     background: var(--navy-deep);
   }
 
-  .products-stack :global(.stack-media img) {
+  .products :global(.products-stack .stack-media img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Tarjeta sin foto: descripción sobre azul profundo, con la marca del fabricante. */
+  .products :global(.products-stack .stack-media--text) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 22px 22px;
+  }
+
+  .products :global(.products-stack .stack-media--text .stack-logo) {
+    width: 72px;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.75;
+  }
+
+  .products :global(.products-stack .stack-text) {
+    max-width: 40ch;
+    font-size: var(--step-small);
+    line-height: 1.55;
+    color: var(--on-navy);
+  }
+
+  .products :global(.products-stack .stack-action) {
+    margin-top: auto;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--teal-light);
   }
 
   /* Para quién */
@@ -969,7 +1070,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
 
   @media (max-width: 1099px) {
     .products-copy,
-    .products-stack,
+    .products :global(.products-stack),
     .audience-copy,
     .audience-photo,
     .process-copy,
@@ -979,7 +1080,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
       grid-column: 1 / -1;
     }
 
-    .products-stack {
+    .products :global(.products-stack) {
       height: 480px;
     }
 
@@ -1002,7 +1103,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
   }
 
   @media (max-width: 899px) {
-    .lines {
+    .solutions :global(.lines) {
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -1010,7 +1111,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
       grid-template-columns: 1fr;
     }
 
-    .products-stack {
+    .products :global(.products-stack) {
       height: 400px;
     }
 
@@ -1031,7 +1132,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
   }
 
   @media (max-width: 520px) {
-    .products-stack {
+    .products :global(.products-stack) {
       height: 340px;
     }
   }

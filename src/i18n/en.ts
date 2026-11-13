@@ -24,7 +24,6 @@ const en: Dict = {
     title: 'Technology solutions tailored to your institution',
     lead: 'We advise you, supply the software and equipment you need, install it and train your team. After that we stay close, with support, visits and answers to your questions.',
     primary: 'Talk to a specialist',
-    secondary: 'See solutions',
   },
   proof: {
     title: 'Official distributor',
@@ -136,9 +135,8 @@ const en: Dict = {
   products: {
     title: 'Our products',
     text: 'Tools from leading manufacturers, with the same local team behind them to install, teach and answer when you need it.',
-    catalogTitle: 'Full Vicon catalog',
-    catalogLead: 'We are an official Vicon distributor and offer its full catalog.',
     cameraFamilies: 'Valkyrie, Vero, Vanguard and Viper',
+    catalogNames: 'Markerless, Shōgun, Tracker, cameras and more',
     stackLabel: 'NecApp products',
     hint: 'Drag the front card or wait for it to change.',
   },

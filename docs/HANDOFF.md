@@ -41,7 +41,7 @@ Más detalle: `PRODUCT.md` y `docs/brief-landing.md` (resultado de la entrevista
 | GSAP (+ ScrollTrigger) | 3.15 |
 | motion | 14.6 (lo usa RotatingText) |
 | @astrojs/sitemap | 3.7 |
-| Fuentes | @fontsource-variable/lexend y /literata (servidas localmente) |
+| Fuentes | @fontsource-variable/inter-tight y /inter 5.3.0 (servidas localmente) |
 
 ```bash
 npm install
@@ -92,8 +92,8 @@ Rutas generadas: `/`, `/en/`, `/pt/`; soluciones `/soluciones/{vestibular,movimi
 Fuente de verdad: `DESIGN.md` y `docs/surfaces/landing.md`.
 
 - **Colores del logo**: azul marino `#032A5F` (tinta, secciones oscuras) y turquesa `#039E8A` (acción principal). Papel `#F3F6F8`, escalón de tono `#E4EBF1`, turquesa para links sobre papel `#00705F`, turquesa claro sobre azul `#4CC9B4`. Sobre el turquesa de marca el texto va en `#021E45`, nunca blanco (no llega a AA).
-- **Tipografía**: Lexend (títulos) y Literata (texto). Escala en `global.css`: 15 / 20 / 24 / 32 / 52 / 56 px aprox.
-- **Composición v3**: héroe a todo el ancho con titular y **dos bloques gemelos** (análisis vestibular, análisis de movimiento y marcha), cada uno con foto, título, frase, enlaces a productos y "Ver la solución" (movimiento destaca Nexus y Capture.U y cierra con el chip paraguas "Todo el catálogo Vicon"). Después logos de fabricantes, pila de productos (más el bloque "Catálogo completo de Vicon" con los 10 ítems), "Para quién", "Cómo trabajamos", Nosotros y Contacto. Se eliminó el monitor fijo, `Stage` y la lista de señales.
+- **Tipografía**: Inter Tight (títulos, 600, tracking -0.025 a -0.03em) e Inter (texto, 16 a 17px). Escala en `global.css`: 14-15 / 16-17 / 18-21 / 22-30 / 32-52 / 34-64 px. Reemplazó a Lexend + Literata en la segunda ronda de feedback.
+- **Composición v3 (segunda ronda)**: **hero dividido** del alto de la pantalla: titular rotativo, frase y un solo botón ("Hablar con un especialista"; se quitó "Ver soluciones") a la izquierda; foto grande a la derecha que alterna movimiento y vestibular sincronizada con la línea del titular (`heroShots` en `media.ts`, `scripts/hero.ts`). Debajo, sección `#soluciones` con los **dos bloques gemelos** (análisis vestibular, análisis de movimiento y marcha), cada uno con foto, título, frase, chips de productos y "Ver la solución" (movimiento destaca Nexus y Capture.U y cierra con el chip paraguas "Todo el catálogo Vicon"). Después logos de fabricantes, "Nuestros productos" (lista de los 4 principales más "Todo el catálogo Vicon"; la pila animada tiene los 12 productos, sin bloque de catálogo aparte), "Para quién", "Cómo trabajamos", Nosotros y Contacto. Se eliminó el monitor fijo, `Stage` y la lista de señales.
 - **Páginas de solución** (`Solution.astro`): una por línea, con el catálogo de Vicon y botones "Consultar". En movimiento, solo Capture.U y Nexus son tarjetas grandes; Nexus Reports y Polygon viven en la grilla del catálogo con enlace a su ficha.
 - **Tono**: español de **usted** ("Contáctenos"). Sin "demo" como CTA: la demostración aparece solo como último paso de "Cómo trabajamos" ("Demostración, si la solicita").
 - **Registro regulatorio**: `regulatory` en `config.ts` reemplazó a `anmat`; solo la ficha de Anna lo muestra (FDA 510(k) K243709 y ANMAT).
@@ -110,7 +110,7 @@ Feedback del usuario: no le gustaron las animaciones anteriores de la columna iz
 | CardSwap | Pila de productos: tarjetas con capturas reales | `ProductStack.jsx` |
 | RotatingText | Título de "Para quién" (emite `audience:change`, que cambia la foto) | `AudienceTitle.jsx` |
 | ScrollReveal | Primer párrafo de "Quiénes somos" | `RevealText.jsx` |
-| AnimatedContent | Entrada de bloques (32px, 0.9s, escalonado 80ms, una vez) | se usa directo desde Astro |
+| AnimatedContent | Entrada de bloques (32px, 0.9s, escalonado 80ms); se repite siempre: sale al dejar de verse y vuelve a entrar | se usa directo desde Astro |
 
 Scroll (`src/scripts/scroll.ts`): **Lenis** (scroll suave, offset de anclas -100) más **GSAP ScrollTrigger**: parallax de las fotos `[data-parallax] img` (`yPercent` de -6 a 6) y barra `[data-process-line]` de "Cómo trabajamos". Solo con `prefers-reduced-motion: no-preference`. Acoplamiento: en `Home.astro` la imagen de `.line-photo` está agrandada 7% arriba y abajo (alto 114%), lo que exige `|yPercent| <= 6.14`; si se cambia un valor, cambiar el otro.
 
@@ -119,7 +119,7 @@ Modificaciones hechas al código original de React Bits (mantenerlas):
 - El documento de Google Docs del usuario rompió algunos template strings (`${...}` sin llaves). Se corrigieron en CardSwap (key y transform) y ScrollReveal (translateY).
 - **CardSwap**: se quitó `@hugeicons`, se agregó el tema `necapp` (tarjetas azul marino) y la prop `ariaLabel`.
 - **ScrollReveal**: prop `as` (default `h2`); se usa como `p`.
-- **AnimatedContent**: ya no pone `visibility: hidden` inline (el contenido sería invisible sin JavaScript). Usa `data-ac` y la regla `.js [data-ac] { visibility: hidden }` de `global.css`; la clase `js` la agrega un script inline en `Base.astro`. Además, como Astro envuelve los hijos de una isla en `<astro-slot>`, anima los hijos reales de ese elemento.
+- **AnimatedContent**: ya no pone `visibility: hidden` inline (el contenido sería invisible sin JavaScript). Usa `data-ac` y la regla `.js [data-ac] { visibility: hidden }` de `global.css`; la clase `js` la agrega un script inline en `Base.astro`. Además, como Astro envuelve los hijos de una isla en `<astro-slot>`, anima los hijos reales de ese elemento. `once` es `false` por defecto: el ScrollTrigger revierte la entrada al salir (`onLeave`, `onLeaveBack`, con `end: 'bottom 10%'`) y la vuelve a reproducir al entrar (`onEnter`, `onEnterBack`).
 - Desde Astro, a un componente React se le pasa `className`, no `class`.
 - Los componentes que parten texto (ScrollReveal) necesitan recibir un string: por eso existen los envoltorios con prop `text`.
 - El lint de taste-skill marca degradados, sombras y violeta dentro del código de React Bits: son opciones que no se usan o se sobrescriben. No "arreglar" el código de terceros sin motivo.
@@ -153,13 +153,13 @@ Asignación en `src/data/media.ts`; originales en `Necapp/`; optimizadas a webp 
 claude-webkit (frontend-design, ui-ux-pro-max, apple-design, emil-design-eng, web-design-guidelines, building-components, shadcn-ui, animate, animation-vocabulary, improve-animations, review-animations, find-animation-opportunities, prototype, seo-audit, vercel-deploy, vercel-react-best-practices, playwright-cli, chrome-bridge-automation, deep-research, humanizer, web-reader), impeccable, taste-skill, gsap-* (core, timeline, scrolltrigger, react, frameworks, plugins, utils, performance) y grill-me.
 
 - `grill-me`, `review-animations` y `prototype` tienen `disable-model-invocation`: solo los puede lanzar el usuario con `/nombre`.
-- **taste-skill**: dirección elegida "split-stage" (semilla 1305817764). Su `direction.json` quedó con otra tipografía en el sorteo: el aviso `font-not-dealt` es esperado (se cambió a Lexend por coherencia con el logo, documentado en `docs/surfaces/landing.md`).
+- **taste-skill**: dirección elegida "split-stage" (semilla 1305817764). Su `direction.json` quedó con otra tipografía en el sorteo: el aviso `font-not-dealt` es esperado (primero Lexend + Literata, después Inter Tight + Inter por pedido del usuario, documentado en `docs/surfaces/landing.md`).
 - **impeccable**: `PRODUCT.md` y `DESIGN.md` existen; el sorteo de dirección corrió sin red (sin desafiantes).
 
 ## 12. Cómo verificar
 
 - **Entrada principal**: `npx tsc --noEmit -p . && npm run build && node scripts/check-site.mjs`. Las reglas R01 a R14 (raya larga, rutas, sin "demo", sin monitor, regulatorio, secciones iguales en los 3 idiomas, email, bloques gemelos, sitemap, consultar, hreflang, audiencia, usted, archivos borrados) deben dar PASS.
-- Navegador: `npm run build && npx astro preview --port 4322` (si el 4321 lo ocupa el servidor de desarrollo, el preview toma otro puerto: mirar la salida). Con Playwright (Python o Node, Chromium instalado en `~/Library/Caches/ms-playwright`) medir en 1366x768 y 390x844: sin scroll horizontal, ambos bloques completos en la primera pantalla de escritorio, bordes del parallax cubiertos, anclas debajo del encabezado (84px), foto de audiencia sincronizada, y con JavaScript desactivado todo legible.
+- Navegador: `npm run build && npx astro preview --port 4322` (si el 4321 lo ocupa el servidor de desarrollo, el preview toma otro puerto: mirar la salida). Con Playwright (Python o Node, Chromium instalado en `~/Library/Caches/ms-playwright`) medir en 1366x768, 1440x900 y 390x844: sin scroll horizontal, el hero entra entero en la primera pantalla de escritorio, el alto del titular no cambia al rotar (390px), la pila tiene los 12 productos, las entradas se repiten al bajar y volver a subir, bordes del parallax cubiertos, anclas debajo del encabezado (84px), foto de audiencia sincronizada, y con JavaScript desactivado todo legible.
 - Inspector de taste-skill (tarda más de 2 minutos por página): `node .claude/skills/taste-skill/scripts/inspect.mjs http://localhost:4322/`. Baseline previo a v3: 0 FAIL con avisos aceptados (sin video, `font-not-dealt`, `hero-words`). Estado tras la ronda final de v3: ficha de Anna 0 FAIL; `/soluciones/movimiento/` 0 FAIL; home 1 FAIL, `headline-lines` del hero a 390px (3 líneas), que es una **excepción aceptada**: "para el análisis de movimiento" no entra en 358px a tamaño display y bajar el tamaño empeoraría la jerarquía; `/soluciones/vestibular/` 1 FAIL, `few-pictures` (solo 3 fotos), pendiente de las fotos que faltan (sección 13). Los FAIL anteriores de `edge-text`, `still-page` y `body-size` quedaron resueltos.
 - Detector de impeccable: `.claude/skills/impeccable/scripts/impeccable detect --json src`.
 - La red del entorno en la nube bloqueaba vicon.com y neuroears.co.kr; la búsqueda de imágenes de taste-skill (`assets.mjs`) no tenía salida.

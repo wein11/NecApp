@@ -33,7 +33,6 @@ const es = {
     title: 'Soluciones tecnológicas a la medida de su institución',
     lead: 'Lo asesoramos, le proveemos el software y los equipos que necesita, los instalamos y capacitamos a su equipo. Después seguimos cerca, con soporte, visitas y respuesta a sus consultas.',
     primary: 'Hablar con un especialista',
-    secondary: 'Ver soluciones',
   },
   proof: {
     title: 'Distribuidores oficiales',
@@ -145,9 +144,8 @@ const es = {
   products: {
     title: 'Nuestros productos',
     text: 'Herramientas de fabricantes de referencia, con el mismo equipo local detrás para instalarlas, enseñar a usarlas y responder cuando hace falta.',
-    catalogTitle: 'Catálogo completo de Vicon',
-    catalogLead: 'Somos distribuidores oficiales de Vicon y ofrecemos todo su catálogo.',
     cameraFamilies: 'Valkyrie, Vero, Vanguard y Viper',
+    catalogNames: 'Markerless, Shōgun, Tracker, cámaras y más',
     stackLabel: 'Productos de NecApp',
     hint: 'Arrastre la tarjeta del frente o espere a que cambie sola.',
   },

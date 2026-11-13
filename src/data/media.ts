@@ -1,4 +1,4 @@
-import type { ProductSlug } from '../config';
+import type { ProductSlug, CatalogId } from '../config';
 import type { SolutionId } from '../i18n';
 
 // Imágenes reales de los fabricantes (kit de distribuidor). Las fotos de Vicon
@@ -58,7 +58,25 @@ export const audiencePhotos: Shot[] = [
   img('thera', 874, 726),
 ];
 
-// Foto de cada bloque gemelo del hero (una por línea de servicio).
+// Líneas del catálogo de Vicon que tienen una foto razonable para la pila de productos.
+// El resto (Markerless, Shōgun, Tracker, SDK) y Nexus Reports van como tarjeta de texto
+// hasta tener foto propia (ver docs/fotos-faltantes.md).
+export const catalogPhoto: Partial<Record<CatalogId, Shot>> = {
+  cameras: img('vicon2', 540, 491),
+  sync: img('vicon4', 540, 540),
+};
+
+// Visual del hero: alterna movimiento y vestibular, en el mismo orden que hero.lines
+// ("a la medida", "vestibular", "movimiento", "acompañamiento"), para que la foto
+// acompañe a la línea que se está escribiendo.
+export const heroShots: { shot: Shot; world: SolutionId }[] = [
+  { shot: img('vicon10', 510, 510), world: 'motion' },
+  { shot: img('anna', 849, 737), world: 'vestibular' },
+  { shot: img('vicon11', 510, 510), world: 'motion' },
+  { shot: img('thera', 874, 726), world: 'vestibular' },
+];
+
+// Foto de cada bloque de línea de servicio (sección debajo del hero).
 export const linePhoto: Record<SolutionId, Shot> = {
   vestibular: img('anna', 849, 737),
   motion: img('vicon6', 540, 540),

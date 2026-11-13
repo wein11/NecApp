@@ -2,12 +2,14 @@ import { initForms } from './forms';
 import { initConsent } from './consent';
 import { initConsult } from './consult';
 import { initAudience } from './audience';
+import { initHero } from './hero';
 import { initScroll } from './scroll';
 
 initForms();
 initConsent();
 initConsult();
 initAudience();
+initHero();
 initScroll();
 
 // Menú del teléfono

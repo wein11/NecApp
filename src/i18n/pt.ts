@@ -24,7 +24,6 @@ const pt: Dict = {
     title: 'Soluções tecnológicas sob medida para a sua instituição',
     lead: 'Oferecemos assessoria, fornecemos o software e os equipamentos de que você precisa, fazemos a instalação e capacitamos a sua equipe. Depois seguimos por perto, com suporte, visitas e respostas às suas dúvidas.',
     primary: 'Fale com um especialista',
-    secondary: 'Ver soluções',
   },
   proof: {
     title: 'Distribuidores oficiais',
@@ -136,9 +135,8 @@ const pt: Dict = {
   products: {
     title: 'Nossos produtos',
     text: 'Ferramentas de fabricantes de referência, com a mesma equipe local por trás para instalar, ensinar a usar e responder quando for preciso.',
-    catalogTitle: 'Catálogo completo da Vicon',
-    catalogLead: 'Somos distribuidores oficiais da Vicon e oferecemos todo o seu catálogo.',
     cameraFamilies: 'Valkyrie, Vero, Vanguard e Viper',
+    catalogNames: 'Markerless, Shōgun, Tracker, câmeras e mais',
     stackLabel: 'Produtos da NecApp',
     hint: 'Arraste o cartão da frente ou espere ele mudar sozinho.',
   },
