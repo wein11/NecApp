@@ -1,5 +1,6 @@
-@import '@fontsource-variable/lexend/wght.css';
-@import '@fontsource-variable/literata/wght.css';
+@import '@fontsource-variable/inter-tight/wght.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/inter/wght-italic.css';
 
 :root {
   /* Marca */
@@ -18,15 +19,18 @@
   --on-navy: #f3f6f8;
   --on-navy-soft: #b9c8dc;
 
-  --font-display: 'Lexend Variable', 'Lexend', system-ui, sans-serif;
-  --font-text: 'Literata Variable', 'Literata', Georgia, serif;
+  --font-display: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+  --font-text: 'Inter Variable', 'Inter', system-ui, sans-serif;
 
-  --step-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
-  --step-body: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
-  --step-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --step-sub: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  --step-head: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
-  --step-display: clamp(2rem, 1rem + 3.2vw, 3.5rem);
+  --step-small: clamp(0.875rem, 0.86rem + 0.05vw, 0.9375rem);
+  --step-body: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+  --step-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --step-sub: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  --step-head: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+  --step-display: clamp(2.125rem, 1.1rem + 3.4vw, 4rem);
+
+  --track-display: -0.03em;
+  --track-head: -0.025em;
 
   --margin: clamp(16px, 4vw, 56px);
   --gap-section: clamp(96px, 12vw, 200px);
@@ -82,8 +86,8 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.08;
+  letter-spacing: var(--track-head);
   margin: 0;
   text-wrap: balance;
 }
@@ -162,7 +166,7 @@ html {
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   text-decoration: none;
   cursor: pointer;
   transition:
