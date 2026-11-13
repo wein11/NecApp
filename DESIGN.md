@@ -32,9 +32,9 @@ Reglas: un fondo, una tinta, un acento. El turquesa de marca nunca lleva texto b
 
 ## Composición
 
-- Primera pantalla a todo el ancho: encabezado, titular y dos bloques gemelos lado a lado (uno por línea de servicio: foto, título, una frase, enlaces a los productos y "Ver la solución"). En el teléfono los bloques se apilan.
-- Después: logos de fabricantes ("Distribuidores oficiales"), pila de productos, "Para quién" con foto sincronizada con la palabra rotativa, "Cómo trabajamos" (talón impreso sobre azul), Nosotros, Contacto (formulario sobre `--paper-2`) y pie con el logo a todo el ancho.
-- Páginas de solución (`/soluciones/vestibular/`, `/soluciones/movimiento/`) con el catálogo de cada línea y "Consultar" que preselecciona el producto en el formulario.
+- Primera pantalla a todo el ancho: encabezado, titular y dos bloques gemelos lado a lado (uno por línea de servicio: foto, título, una frase, enlaces a los productos y "Ver la solución"). En movimiento, Nexus y Capture.U + Blue Trident son los dos chips principales (fondo de papel) y "Todo el catálogo Vicon" es un chip secundario con contorno que lleva a la solución. En el teléfono los bloques se apilan.
+- Después: logos de fabricantes ("Distribuidores oficiales"), pila de productos (4 tarjetas) con debajo el bloque "Catálogo completo de Vicon" (los 10 ítems: fichas enlazadas, el resto con "Consultar"), "Para quién" con foto sincronizada con la palabra rotativa, "Cómo trabajamos" (talón impreso sobre azul), Nosotros, Contacto (formulario sobre `--paper-2`) y pie con el logo a todo el ancho.
+- Páginas de solución (`/soluciones/vestibular/`, `/soluciones/movimiento/`) con el catálogo de cada línea y "Consultar" (en movimiento, solo Capture.U y Nexus van como tarjetas grandes; Nexus Reports y Polygon son tarjetas del catálogo con enlace a su ficha) que preselecciona el producto en el formulario.
 - Márgenes `clamp(16px, 4vw, 56px)`, separación entre secciones `clamp(96px, 12vw, 200px)`.
 - Esquinas rectas en todo. Sin sombras en reposo, sin degradados, sin líneas divisorias: los planos se separan por tono.
 

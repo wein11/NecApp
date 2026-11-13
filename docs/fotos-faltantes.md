@@ -6,7 +6,7 @@ Lista de imágenes que el sitio necesita y hoy no tiene (o usa una foto provisor
 |---|---|---|---|
 | Capture.U (ficha, pila de productos, galería) | La app de Capture.U corriendo en un iPad, con la captura en curso | `vicon7` (foto genérica de Vicon) | alta |
 | Blue Trident (ficha de Capture.U + Blue Trident) | El sensor puesto en el cuerpo de una persona | ninguna (comparte `vicon7` con Capture.U) | alta |
-| Nexus Reports (ficha, pila de productos) | Un informe real generado (páginas con gráficos de marcha) | `polygon1` (captura de Polygon) | media |
+| Nexus Reports (ficha y tarjeta del catálogo en la solución de movimiento; ya no es tarjeta destacada) | Un informe real generado (páginas con gráficos de marcha) | `polygon1` (captura de Polygon) | media |
 | Nexus Markerless (catálogo en la solución de movimiento) | Captura sin marcadores: persona en movimiento con el esqueleto superpuesto | ninguna (tarjeta de solo texto) | media |
 | Vanguard (catálogo) | El sistema Vanguard (cámara o arreglo de cámaras) | ninguna (tarjeta de solo texto) | media |
 | Shōgun (catálogo) | Pantalla de Shōgun con una captura en curso | ninguna (tarjeta de solo texto) | media |

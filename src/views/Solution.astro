@@ -15,8 +15,8 @@ const d = t(lang);
 const s = d.solutions.pages[id];
 const alternates = Object.fromEntries(langs.map((l) => [l, solutionPath(l, id)])) as Record<Lang, string>;
 const featured = s.featured as ProductSlug[];
-// Orden de la grilla del catálogo en Análisis de movimiento: Polygon es una ficha, el resto se consulta.
-const gridOrder: (CatalogId | 'polygon')[] = ['markerless', 'polygon', 'shogun', 'tracker', 'cameras', 'sync', 'sdk'];
+// Orden de la grilla del catálogo en Análisis de movimiento: Polygon y Nexus Reports son fichas, el resto se consulta.
+const gridOrder: (CatalogId | 'polygon' | 'reports')[] = ['markerless', 'polygon', 'reports', 'shogun', 'tracker', 'cameras', 'sync', 'sdk'];
 const grid = id === 'motion' && s.moreTitle ? gridOrder : [];
 const wa = isPending(site.whatsapp) ? null : `https://wa.me/${site.whatsapp}`;
 const mail = isPending(site.email) ? null : site.email;
@@ -91,13 +91,13 @@ const jsonLd = [
         <h2 id="mr-title">{s.moreTitle}</h2>
         <ul class="small" data-enter>
           {grid.map((key) => {
-            if (key === 'polygon') {
-              const p = d.product.pages.polygon;
+            if (key === 'polygon' || key === 'reports') {
+              const p = d.product.pages[key];
               return (
                 <li class="small-card">
                   <h3>{p.name}</h3>
                   <p>{p.tagline}</p>
-                  <a class="link-arrow" href={productPath(lang, 'polygon')}>
+                  <a class="link-arrow" href={productPath(lang, key)}>
                     {d.solutions.more(p.name)}
                   </a>
                 </li>

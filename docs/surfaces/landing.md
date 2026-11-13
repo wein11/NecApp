@@ -25,6 +25,8 @@ FORM: Full-width reading flow with twin blocks, no sticky side panel. Section or
 
 Fiche slugs (`ProductSlug`): `anna`, `thera`, `captureu`, `nexus`, `reports`, `polygon`. Solution ids (`SolutionId`): `vestibular`, `motion`. Vicon catalog lines (`catalogIds`): `markerless`, `shogun`, `tracker`, `cameras`, `sync`, `sdk`; each has a "Consultar" button that preselects the product in the contact form (`src/scripts/consult.ts`).
 
+Motion positioning: Nexus and Capture.U + Blue Trident lead (motion twin block chips, `featured` cards on the motion solution page); the third chip "Todo el catálogo Vicon" links to the solution. Nexus Reports is not a headline offering: it is a catalog card (with a link to its fiche) in the "more" grid, next to Polygon. The home products section keeps the 4-card stack and adds a "Catálogo completo de Vicon" block listing all 10 items (fiches link to their page, catalog-only items use `data-consult`).
+
 ## Rules
 
 - Tone: "usted" in Spanish. No tuteo (R13).

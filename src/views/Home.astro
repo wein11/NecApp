@@ -7,7 +7,7 @@ import RevealText from '../components/react/RevealText.jsx';
 import ProductStack from '../components/react/ProductStack.jsx';
 import AnimatedContent from '../components/react/AnimatedContent.jsx';
 import { t, langs, homePath, productPath, solutionPath, solutionIds, type Lang } from '../i18n';
-import { site, company, isPending, type ProductSlug } from '../config';
+import { site, company, isPending, type ProductSlug, type CatalogId } from '../config';
 import { clientes } from '../data/clientes';
 import { stack, logos, audiencePhotos, linePhoto } from '../data/media';
 
@@ -30,6 +30,14 @@ const stackItems = slugs.map((s) => ({
   alt: d.solutions.photos[s],
   href: productPath(lang, s),
 }));
+// Catálogo completo de Vicon: las fichas enlazan a su página, el resto se consulta (mismo patrón que Solution.astro).
+const catalogItems: ({ name: string; tag?: string; to?: ProductSlug } | { name: string; tag?: string; consult: true })[] = [
+  ...(['captureu', 'nexus'] as ProductSlug[]).map((s) => ({ name: pages[s].name, to: s })),
+  ...(['markerless', 'shogun', 'tracker'] as CatalogId[]).map((k) => ({ name: d.catalog[k].name, consult: true as const })),
+  { name: d.catalog.cameras.name, tag: d.products.cameraFamilies, consult: true as const },
+  ...(['sync', 'sdk'] as CatalogId[]).map((k) => ({ name: d.catalog[k].name, consult: true as const })),
+  ...(['reports', 'polygon'] as ProductSlug[]).map((s) => ({ name: pages[s].name, to: s })),
+];
 // Entrada suave y corta para el contenido (reemplaza las anteriores).
 const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, threshold: 0.15 };
 ---
@@ -64,7 +72,7 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
                   <ul class="chips">
                     {line.chips.map((c) => (
                       <li>
-                        <a class="chip" href={c.to === 'solution' ? solutionPath(lang, id) : productPath(lang, c.to)}>
+                        <a class:list={['chip', c.to === 'solution' && 'chip-all']} href={c.to === 'solution' ? solutionPath(lang, id) : productPath(lang, c.to)}>
                           {c.label}
                         </a>
                       </li>
@@ -127,6 +135,28 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
     </div>
     <div class="products-stack" data-ui>
       <ProductStack client:visible items={stackItems} label={d.products.stackLabel} />
+    </div>
+    <div class="catalog">
+      <h3 id="cat-title">{d.products.catalogTitle}</h3>
+      <p class="catalog-lead">{d.products.catalogLead}</p>
+      <ul class="catalog-list" aria-labelledby="cat-title">
+        {
+          catalogItems.map((it) => (
+            <li>
+              {'to' in it && it.to ? (
+                <a href={productPath(lang, it.to)}>
+                  <span class="cl-name">{it.name}</span>
+                </a>
+              ) : (
+                <a href="#contacto" data-consult={it.name}>
+                  <span class="cl-name">{it.name}</span>
+                  {it.tag && <span class="cl-tag">{it.tag}</span>}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -395,6 +425,12 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
     color: var(--on-navy);
   }
 
+  /* Paraguas "todo el catálogo": secundario frente a los dos chips de producto. */
+  .chip-all {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--navy);
+  }
+
   .line-cta {
     margin-top: auto;
   }
@@ -506,6 +542,52 @@ const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, 
   .products .hint {
     font-size: var(--step-small);
     color: var(--ink-soft);
+  }
+
+  .catalog {
+    grid-column: 1 / -1;
+  }
+
+  .catalog h3 {
+    font-size: var(--step-sub);
+  }
+
+  .catalog-lead {
+    margin-top: 8px;
+    max-width: 60ch;
+  }
+
+  .catalog-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 4px;
+    margin-top: 20px;
+  }
+
+  .catalog-list a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    height: 100%;
+    padding: 14px 18px;
+    background: var(--paper);
+    color: var(--navy);
+    text-decoration: none;
+    transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  }
+
+  .catalog-list a:hover {
+    background: var(--navy);
+    color: var(--on-navy);
+  }
+
+  .cl-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+  }
+
+  .cl-tag {
+    font-size: var(--step-small);
   }
 
   .products-stack {
