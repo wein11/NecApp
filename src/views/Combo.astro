@@ -1,0 +1,486 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import AnimatedContent from '../components/react/AnimatedContent.jsx';
+import { t, langs, homePath, comboPath, solutionPath, type Lang } from '../i18n';
+import { comboPhoto } from '../data/media';
+import { comboIds, comboParts, comboNext, type ComboId } from '../config';
+
+interface Props {
+  lang: Lang;
+  id: ComboId;
+}
+
+const { lang, id } = Astro.props;
+const d = t(lang);
+const cx = d.combos;
+const c = cx.items[id];
+const pg = cx.page;
+const photo = comboPhoto[id];
+const parts = comboParts[id].map((p) => cx.parts[p]);
+const next = comboNext[id];
+const others = comboIds.filter((o) => o !== id);
+const alternates = Object.fromEntries(langs.map((l) => [l, comboPath(l, id)])) as Record<Lang, string>;
+const motion = solutionPath(lang, 'motion');
+const enter = { distance: 32, duration: 0.9, ease: 'power3.out', stagger: 0.08, threshold: 0.15 };
+const title = `${c.name}: ${c.tag} | NecApp`;
+const clip = (text: string, max = 158) => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+};
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: c.name,
+    description: c.lead,
+    brand: { '@type': 'Brand', name: 'Vicon' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'NecApp', item: new URL(homePath(lang), Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: d.solutions.pages.motion.title, item: new URL(motion, Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: c.name, item: new URL(comboPath(lang, id), Astro.site).href },
+    ],
+  },
+];
+---
+
+<Base lang={lang} title={title} description={clip(c.lead)} alternates={alternates} jsonLd={jsonLd}>
+  <div class="split">
+    <div class="column">
+      <section class="intro" aria-labelledby="c-title">
+        <a class="back link-arrow" href={`${motion}#combos`}>{pg.back}</a>
+        <h1 id="c-title">{c.name}</h1>
+        <p class="tagline">{c.tag}</p>
+        <p class="lead">{c.lead}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#cotizar">{d.form.quoteTitle}</a>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="pt-title">
+        <AnimatedContent client:load {...enter}>
+          <h2 id="pt-title">{pg.partsTitle}</h2>
+          <ul class="parts">
+            {
+              parts.map((p) => (
+                <li>
+                  <h3>{p.name}</h3>
+                  <p>{p.role}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </AnimatedContent>
+      </section>
+
+      <section class="block" aria-labelledby="us-title">
+        <AnimatedContent client:load {...enter} className="two">
+          <div>
+            <h2 id="us-title">{pg.usesTitle}</h2>
+            <ul class="plain">
+              {c.uses.map((u) => <li>{u}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h2 id="au-title">{pg.audienceTitle}</h2>
+            <ul class="plain">
+              {c.audience.map((a) => <li>{a}</li>)}
+            </ul>
+          </div>
+        </AnimatedContent>
+      </section>
+
+      <section class="block" aria-labelledby="wy-title">
+        <AnimatedContent client:load {...enter}>
+          <h2 id="wy-title">{pg.whyTitle}</h2>
+          <ol class="why">
+            {c.why.map((w) => <li>{w}</li>)}
+          </ol>
+        </AnimatedContent>
+      </section>
+
+      <section class="block" aria-labelledby="nd-title">
+        <AnimatedContent client:load {...enter} className="two">
+          <div>
+            <h2 id="nd-title">{pg.needsTitle}</h2>
+            <ul class="plain">
+              {c.needs.map((n) => <li>{n}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h2 id="gr-title">{pg.growTitle}</h2>
+            <p class="grow">{next ? c.grow : pg.top}</p>
+            {
+              next && (
+                <a class="link-arrow" href={comboPath(lang, next)}>
+                  {cx.items[next].name}
+                </a>
+              )
+            }
+          </div>
+        </AnimatedContent>
+      </section>
+    </div>
+
+    <figure class="photo">
+      <img src={photo.src} alt={c.photoAlt} width={photo.w} height={photo.h} />
+    </figure>
+  </div>
+
+  <section class="services" aria-labelledby="sv-title">
+    <h2 id="sv-title">{pg.servicesTitle}</h2>
+    <ol class="service-list" data-enter>
+      {
+        pg.services.map(([name, text]) => (
+          <li>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="quote" id="cotizar" aria-labelledby="q-title">
+    <div class="quote-copy">
+      <h2 id="q-title">{d.form.quoteTitle}</h2>
+      <p>{d.contact.statement}</p>
+    </div>
+    <div class="quote-form">
+      <LeadForm lang={lang} variant="quote" combo={id} tone="navy" />
+    </div>
+  </section>
+
+  <section class="others" aria-labelledby="ot-title">
+    <h2 id="ot-title">{pg.othersTitle}</h2>
+    <ul class="other-grid">
+      {
+        others.map((o) => {
+          const item = cx.items[o];
+          const shot = comboPhoto[o];
+          return (
+            <li>
+              <a class="other" href={comboPath(lang, o)}>
+                <img src={shot.src} alt="" width={shot.w} height={shot.h} loading="lazy" />
+                <span class="other-name">{item.name}</span>
+                <span class="other-tag">{item.tag}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .column {
+    padding: 0 var(--margin) var(--gap-section);
+    min-width: 0;
+  }
+
+  .column > section {
+    max-width: 620px;
+  }
+
+  .intro {
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 0 96px;
+  }
+
+  .back {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--ink-soft);
+    width: fit-content;
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 1.8rem + 3.6vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: var(--track-display);
+    text-wrap: balance;
+  }
+
+  .tagline {
+    font-family: var(--font-display);
+    margin-top: 16px;
+    font-size: var(--step-sub);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: var(--teal-ink);
+  }
+
+  .lead {
+    margin-top: 32px;
+    font-size: var(--step-lead);
+    line-height: 1.5;
+    max-width: 40ch;
+  }
+
+  .actions {
+    margin-top: 40px;
+  }
+
+  .photo {
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100svh - var(--header-h));
+    margin: 0;
+    background: var(--navy-deep);
+  }
+
+  .photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .block {
+    padding-bottom: clamp(72px, 9vw, 128px);
+  }
+
+  .block h2 {
+    font-size: var(--step-sub);
+    margin-bottom: 28px;
+  }
+
+  .parts {
+    display: grid;
+    gap: 4px;
+  }
+
+  .parts li {
+    display: grid;
+    gap: 6px;
+    padding: 18px 22px;
+    background: var(--paper-2);
+  }
+
+  .parts h3 {
+    font-size: var(--step-lead);
+  }
+
+  .parts p {
+    color: var(--ink-soft);
+  }
+
+  .block :global(.two) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .two h2 {
+    margin-bottom: 18px;
+  }
+
+  .plain {
+    display: grid;
+    gap: 12px;
+  }
+
+  .plain li {
+    padding-left: 22px;
+    position: relative;
+  }
+
+  .plain li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  .why {
+    display: grid;
+    gap: 4px;
+    counter-reset: why;
+  }
+
+  .why li {
+    display: grid;
+    grid-template-columns: 2.5em 1fr;
+    padding: 18px 22px;
+    background: var(--paper-2);
+    font-size: var(--step-body);
+    counter-increment: why;
+  }
+
+  .why li::before {
+    content: counter(why, decimal-leading-zero);
+    font-family: var(--font-display);
+    color: var(--teal-ink);
+  }
+
+  .grow {
+    margin-bottom: 16px;
+  }
+
+  .services {
+    padding: var(--gap-section) var(--margin);
+    background: var(--paper-2);
+  }
+
+  .services h2,
+  .others h2,
+  .quote h2 {
+    font-size: var(--step-head);
+  }
+
+  .service-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 40px;
+    counter-reset: step;
+  }
+
+  .service-list li {
+    padding: 24px 22px 28px;
+    background: var(--paper);
+    counter-increment: step;
+  }
+
+  .service-list li::before {
+    content: counter(step, decimal-leading-zero);
+    display: block;
+    font-family: var(--font-display);
+    color: var(--teal-ink);
+    margin-bottom: 20px;
+  }
+
+  .service-list h3 {
+    font-size: var(--step-lead);
+    margin-bottom: 10px;
+  }
+
+  .quote {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 48px 24px;
+    padding: var(--gap-section) var(--margin);
+    background: var(--navy);
+    color: var(--on-navy);
+  }
+
+  .quote-copy {
+    grid-column: 1 / span 4;
+    display: grid;
+    gap: 24px;
+    align-content: start;
+  }
+
+  .quote-copy p {
+    font-size: var(--step-lead);
+    max-width: 26ch;
+  }
+
+  .quote-form {
+    grid-column: 6 / -1;
+  }
+
+  .others {
+    padding: var(--gap-section) var(--margin);
+  }
+
+  .other-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .other {
+    display: grid;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .other img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-bottom: 10px;
+    background: var(--navy-deep);
+  }
+
+  .other-name {
+    font-family: var(--font-display);
+    font-size: var(--step-lead);
+    font-weight: 500;
+  }
+
+  .other-tag {
+    color: var(--ink-soft);
+  }
+
+  .other:hover .other-name {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1099px) {
+    .quote-copy,
+    .quote-form {
+      grid-column: 1 / -1;
+    }
+
+    .service-list,
+    .other-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 899px) {
+    .split {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+    .photo {
+      position: static;
+      width: 100%;
+      height: min(60svh, 75vw);
+    }
+
+    .intro {
+      min-height: 0;
+      padding: 36px 0 80px;
+    }
+
+    .block :global(.two) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .service-list,
+    .other-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

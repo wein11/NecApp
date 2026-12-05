@@ -1,22 +1,26 @@
 ---
-import { t, type Lang } from '../i18n';
-import { site, isPending, catalogIds, type ProductSlug } from '../config';
+import { t, productSlugs, type Lang } from '../i18n';
+import { site, isPending, catalogIds, comboIds, type ProductSlug, type ComboId } from '../config';
 
 interface Props {
   lang: Lang;
   variant: 'contact' | 'quote' | 'brochure';
   product?: ProductSlug;
+  combo?: ComboId;
   tone?: 'paper' | 'navy';
 }
 
-const { lang, variant, product, tone = 'paper' } = Astro.props;
+const { lang, variant, product, combo, tone = 'paper' } = Astro.props;
 const f = t(lang).form;
 const products = t(lang).product.pages;
 const catalog = t(lang).catalog;
+const combos = t(lang).combos.items;
 const id = (name: string) => `${variant}-${name}`;
 const pending = isPending(site.web3formsKey);
 const reason = variant === 'brochure' ? 'brochure' : variant === 'quote' ? 'quote' : 'advice';
-const subject = `NecApp | ${f.reasons[reason]}${product ? ` | ${products[product].name}` : ''} | ${lang.toUpperCase()}`;
+// Producto o combo del que se pide cotización (va en el asunto y como campo oculto).
+const itemName = product ? products[product].name : combo ? combos[combo].name : null;
+const subject = `NecApp | ${f.reasons[reason]}${itemName ? ` | ${itemName}` : ''} | ${lang.toUpperCase()}`;
 const messages = {
   required: f.required,
   invalidEmail: f.invalidEmail,
@@ -42,7 +46,7 @@ const full = variant !== 'brochure';
   <input type="hidden" name="idioma" value={lang} />
   <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
   {variant !== 'contact' && <input type="hidden" name="motivo" value={reason} />}
-  {product && <input type="hidden" name="producto" value={products[product].name} />}
+  {itemName && <input type="hidden" name="producto" value={itemName} />}
 
   <div class="fields">
     <div class="field">
@@ -99,11 +103,14 @@ const full = variant !== 'brochure';
           <div class="field">
             <label for={id('producto')}>{f.product}</label>
             <select id={id('producto')} name="producto">
-              {Object.values(products).map((p) => (
-                <option value={p.name}>{p.name}</option>
+              {productSlugs.map((s) => (
+                <option value={products[s].name}>{products[s].name}</option>
               ))}
               {catalogIds.map((c) => (
                 <option value={catalog[c].name}>{catalog[c].name}</option>
+              ))}
+              {comboIds.map((c) => (
+                <option value={combos[c].name}>{combos[c].name}</option>
               ))}
               <option value={f.productUnknown} selected>{f.productUnknown}</option>
             </select>

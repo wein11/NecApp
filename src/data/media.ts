@@ -1,4 +1,4 @@
-import type { ProductSlug, CatalogId } from '../config';
+import type { ProductSlug, CatalogId, ComboId } from '../config';
 import type { SolutionId } from '../i18n';
 
 // Imágenes reales de los fabricantes (kit de distribuidor). Las fotos de Vicon
@@ -64,6 +64,15 @@ export const audiencePhotos: Shot[] = [
 export const catalogPhoto: Partial<Record<CatalogId, Shot>> = {
   cameras: img('vicon2', 540, 491),
   sync: img('vicon4', 540, 540),
+};
+
+// Fotos genéricas de los combos de Vicon, hasta tener material propio de cada uno.
+export const comboPhoto: Record<ComboId, Shot> = {
+  imu: img('vicon7', 540, 540),
+  run: img('vicon11', 510, 510),
+  gait: img('vicon1', 500, 700),
+  force: img('vicon4', 540, 540),
+  emg: img('vicon6', 540, 540),
 };
 
 // Visual del hero: alterna movimiento y vestibular, en el mismo orden que hero.lines

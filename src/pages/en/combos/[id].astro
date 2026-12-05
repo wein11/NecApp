@@ -1,0 +1,12 @@
+---
+import Combo from '../../../views/Combo.astro';
+import { comboIds, type ComboId } from '../../../config';
+
+export function getStaticPaths() {
+  return comboIds.map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+---
+
+<Combo lang="en" id={id as ComboId} />

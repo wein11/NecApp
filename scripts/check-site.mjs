@@ -12,7 +12,7 @@ const LONG_DASH = '\u2014';
 
 // ---- Hard-coded constants -------------------------------------------------
 const HOMES = ['/', '/en/', '/pt/'];
-const FICHA_IDS = ['anna', 'thera', 'captureu', 'nexus', 'reports', 'polygon'];
+const FICHA_IDS = ['anna', 'thera', 'captureu', 'nexus', 'reports'];
 const FICHA_BASES = ['/productos/', '/en/products/', '/pt/produtos/'];
 const FICHAS = FICHA_BASES.flatMap((b) => FICHA_IDS.map((id) => `${b}${id}/`));
 const ANNA_PAGES = FICHA_BASES.map((b) => `${b}anna/`);
@@ -22,12 +22,17 @@ const SOLUTION_GROUPS = [
   ['/soluciones/movimiento/', '/en/solutions/motion/', '/pt/solucoes/movimento/'],
 ];
 const SOLUTIONS = SOLUTION_GROUPS.flat();
-const ROUTES = [...HOMES, ...FICHAS, ...SOLUTIONS];
+// Vicon packages: one group per combo, its page in es, en, pt.
+const COMBO_IDS = ['imu', 'run', 'gait', 'force', 'emg'];
+const COMBO_GROUPS = COMBO_IDS.map((id) => [`/combos/${id}/`, `/en/combos/${id}/`, `/pt/combos/${id}/`]);
+const COMBOS = COMBO_GROUPS.flat();
+const ROUTES = [...HOMES, ...FICHAS, ...SOLUTIONS, ...COMBOS];
 const ES_PAGES = [
   '/',
   '/404.html',
   ...FICHA_IDS.map((id) => `/productos/${id}/`),
   ...SOLUTION_GROUPS.map((g) => g[0]),
+  ...COMBO_GROUPS.map((g) => g[0]),
 ];
 const TUTEO = [
   'tu', 'tus', 'te', 'tienes', 'necesitas', 'puedes', 'cuéntanos',
@@ -291,7 +296,7 @@ function r10() {
 function r11() {
   const fails = [];
   const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
-  for (const group of SOLUTION_GROUPS) {
+  for (const group of [...SOLUTION_GROUPS, ...COMBO_GROUPS]) {
     for (const route of group) {
       const html = readRoute(route);
       if (html === null) {

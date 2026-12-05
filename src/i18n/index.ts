@@ -1,7 +1,7 @@
 import es from './es';
 import en from './en';
 import pt from './pt';
-import type { ProductSlug } from '../config';
+import type { ProductSlug, ComboId } from '../config';
 
 export const langs = ['es', 'en', 'pt'] as const;
 export type Lang = (typeof langs)[number];
@@ -38,4 +38,13 @@ const solutionBase: Record<Lang, string> = {
 
 export const solutionPath = (lang: Lang, id: SolutionId) => `${solutionBase[lang]}${solutionSlug[lang][id]}/`;
 
-export const productSlugs: ProductSlug[] = ['anna', 'thera', 'captureu', 'nexus', 'reports', 'polygon'];
+const comboBase: Record<Lang, string> = {
+  es: '/combos/',
+  en: '/en/combos/',
+  pt: '/pt/combos/',
+};
+
+export const comboPath = (lang: Lang, id: ComboId) => `${comboBase[lang]}${id}/`;
+
+// Polygon ya no se ofrece (lo reemplaza Nexus Reports): sin ficha; su URL vieja redirige (astro.config.mjs).
+export const productSlugs: ProductSlug[] = ['anna', 'thera', 'captureu', 'nexus', 'reports'];

@@ -7,6 +7,12 @@ export default defineConfig({
   site: 'https://necapp.com.ar',
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Polygon salió del catálogo (lo reemplaza Nexus Reports): la URL vieja no da 404.
+  redirects: {
+    '/productos/polygon/': '/productos/reports/',
+    '/en/products/polygon/': '/en/products/reports/',
+    '/pt/produtos/polygon/': '/pt/produtos/reports/',
+  },
   integrations: [
     react(),
     sitemap({

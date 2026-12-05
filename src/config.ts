@@ -38,4 +38,34 @@ export const regulatory: Partial<Record<ProductSlug, Regulatory>> = {
 export const catalogIds = ['markerless', 'shogun', 'tracker', 'cameras', 'sync', 'sdk'] as const;
 export type CatalogId = (typeof catalogIds)[number];
 
+// Combos de Vicon destacados en la página de movimiento, de entrada a avanzado.
+// Basados en los de necod.com.ar, corregidos con las reglas de material/vicon/combos/combos.md §6.1
+// (Lock Lab para plataformas de fuerza y EMG; Nexus Reports en lugar de Polygon).
+// A confirmar: el software del combo "run" (la web vieja decía "Tracker y Run") y si el
+// Delsys entra por Lock Lab o en forma digital.
+export const comboIds = ['imu', 'run', 'gait', 'force', 'emg'] as const;
+export type ComboId = (typeof comboIds)[number];
+
+// Piezas de cada combo (los textos de cada pieza están en i18n combos.parts).
+export type ComboPart =
+  | 'blueTrident' | 'captureu' | 'training' | 'vero3' | 'treadmill' | 'runSoftware'
+  | 'vero5' | 'nexus' | 'reports' | 'amti' | 'lockLab' | 'delsys';
+
+export const comboParts: Record<ComboId, ComboPart[]> = {
+  imu: ['blueTrident', 'captureu', 'training'],
+  run: ['vero3', 'treadmill', 'runSoftware'],
+  gait: ['vero5', 'nexus', 'reports'],
+  force: ['vero5', 'amti', 'lockLab', 'nexus', 'reports'],
+  emg: ['vero5', 'delsys', 'lockLab', 'nexus', 'reports'],
+};
+
+// Escalera de crecimiento (material/vicon/combos/combos.md §6.3): a qué combo se pasa después.
+export const comboNext: Record<ComboId, ComboId | null> = {
+  imu: 'gait',
+  run: 'gait',
+  gait: 'force',
+  force: 'emg',
+  emg: null,
+};
+
 export const isPending = (v: string) => !v || v.includes('PENDIENTE');
